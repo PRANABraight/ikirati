@@ -88,8 +88,10 @@ export const kiratRaiLetters: [string, string][] = [
   'tha', 'da', 'dha', 'na', 'pa', 'pha', 'ba', 'bha', 'ma', 'ya', 'ra', 'la', 'va', 'sa', 'sha', 'ha',
 ].map((name, i) => [String.fromCodePoint(0x16d43 + i), name]);
 
-// Greetings we can stand behind. Yakkha and Sunuwar are left for families to teach us,
-// rather than guessed. Sources: Tribhuvan University Limbu greetings thesis; common Kirat use of Sewaro.
+// Greetings, each in the script its language is written in.
+// Sources: Tribhuvan University Limbu greetings thesis; common Kirat use of Sewaro;
+// Yakkha Sewayau from nepalnative.com (single source, to confirm with speakers);
+// Sunuwar Sew from the Wikipedia Sunwar language vocabulary (single source, to confirm with speakers).
 export type Greeting = {
   people: string;
   word?: string;
@@ -101,8 +103,8 @@ export type Greeting = {
 export const greetings: Greeting[] = [
   { people: 'Limbu', word: 'Sewaro', script: 'ᤛᤣᤘᤠᤖᤥ', lang: 'lif', font: 'font-limbu', note: 'Written in Sirijunga. Kenubi is also heard; at parting, semmuī sewāro.' },
   { people: 'Rai', word: 'Sewaro', script: '𖵠𖵧𖵟𖵣𖵝𖵩', lang: 'und-Krai', font: 'font-kiratrai', note: 'Written in the Kirat Rai script; in Devanagari, सेवारो. If your family writes it differently, show us how.' },
-  { people: 'Yakkha', note: 'How does your family greet? Teach us, and we will put it here in your words.' },
-  { people: 'Sunuwar', note: 'How does your family greet? Teach us, and we will put it here, in Jenticha if you write it.' },
+  { people: 'Yakkha', word: 'Sewayau', script: 'सेवायौ', lang: 'ybh', note: 'Yakkha is written in Devanagari. Heard as Sewayau or Sawayo; from one source, so tell us how your family says it.' },
+  { people: 'Sunuwar', word: 'Sew', script: '𑯒𑯂𑯓', lang: 'suz', font: 'font-sunuwar', note: 'Written in Jenticha; in Devanagari, सेव. Respect, as in "I bow to you". From one written source: if your family greets differently, teach us.' },
 ];
 
 // Pieces of dress, from published descriptions. Names vary by village; families correct us.

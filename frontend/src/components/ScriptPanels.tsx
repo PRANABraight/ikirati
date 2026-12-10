@@ -46,7 +46,7 @@ const SCRIPTS: Script[] = [
     people: 'Yakkha',
     about: (
       <>
-        If your family writes Yakkha, help us show it here:{' '}
+        Yakkha has no script of its own: it is written in Devanagari (देवनागरी), and spellings still differ from book to book. If your family writes Yakkha, help us show it here:{' '}
         <a
           href="mailto:pranab.rai@coss.org.in?subject=Kirati%20Heart%3A%20Yakkha%20writing"
           className="font-semibold underline decoration-dhaka decoration-2 underline-offset-4 hover:text-dhaka"

@@ -113,6 +113,11 @@
       --bleed: max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem));
     }
   }
+  /* Photo set into the cloth: starts and ends on a band edge (lg band = 54px). */
+  .cloth-photo {
+    height: calc(100% - 108px);
+    height: round(down, 100% - 108px, 54px);
+  }
   .bleed-l {
     margin-left: calc(-1 * var(--bleed));
   }

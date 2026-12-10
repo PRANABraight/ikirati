@@ -30,7 +30,8 @@ const Name: React.FC<{ name: string; own: string }> = ({ name, own }) => (
   <>
     <span className="block font-display text-xl md:text-4xl lg:text-5xl font-extrabold tracking-tight">{name}</span>
     <span className="block text-xs md:text-base text-cotton/90">
-      own name <span className="font-bold underline decoration-marigold decoration-2 underline-offset-4">{own}</span>
+      <span className="hidden md:inline">own name </span>
+      <span className="font-bold underline decoration-marigold decoration-2 underline-offset-4">{own}</span>
     </span>
   </>
 );
@@ -65,10 +66,11 @@ export const PeoplesCircle: React.FC<{ photos: Photo[] }> = ({ photos }) => {
         <div className="md:hidden">
           <h2 className="text-4xl font-extrabold tracking-tight">One circle</h2>
           <p className="mt-3 text-lg text-cotton/90">{line}</p>
+          <p className="mt-2 text-sm text-cotton/80">Underlined: the name each people calls itself.</p>
         </div>
 
         {/* The ring itself, at every size. */}
-        <div className="relative mx-auto aspect-square w-[64%] md:w-auto md:max-w-[620px] my-16 md:my-10">
+        <div className="relative mx-auto aspect-square w-[76%] md:w-auto md:max-w-[620px] my-16 md:my-10">
           <svg aria-hidden="true" viewBox="0 0 100 100" className="absolute inset-0 w-full h-full">
             <circle ref={ring} cx="50" cy="50" r="49.5" fill="none" stroke="#f3efe8" strokeWidth="0.3" pathLength={100} strokeDasharray="100" transform="rotate(-90 50 50)" />
           </svg>
@@ -81,7 +83,7 @@ export const PeoplesCircle: React.FC<{ photos: Photo[] }> = ({ photos }) => {
                 alt={ph.alt}
                 loading="lazy"
                 decoding="async"
-                className={`absolute ${PHOTO_SPOTS[i]} w-[30%] aspect-square object-cover border-[3px] border-marigold transition-transform duration-[1400ms] ease-[cubic-bezier(0.65,0,0.35,1)]`}
+                className={`absolute ${PHOTO_SPOTS[i]} w-[28%] md:w-[30%] aspect-square object-cover border-[3px] border-marigold transition-transform duration-[1400ms] ease-[cubic-bezier(0.65,0,0.35,1)]`}
                 style={{ transform: `translate(-50%, -50%) rotate(${turn * -90}deg)` }}
               />
             ))}

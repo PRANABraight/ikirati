@@ -72,7 +72,7 @@ export const HomePage: React.FC = () => {
           <ClothPanel
             image={elderPortrait}
             alt="A Kirati elder in a feathered ceremonial headdress"
-            className="md:col-span-5 bleed-r -ml-4 sm:-ml-6 md:ml-0 h-72 md:h-auto md:min-h-[640px]"
+            className="md:col-span-5 bleed-r -ml-4 sm:-ml-6 md:ml-0 h-[378px] md:h-auto md:min-h-[640px]"
           />
         </div>
       </section>
