@@ -72,7 +72,7 @@ export const GreetingPicker: React.FC = () => {
       </p>
       <div className="mt-2 flex flex-wrap items-center gap-x-1">
         <div role="radiogroup" aria-label="Greet in the tongue of" onKeyDown={onKey} className="flex flex-wrap items-center gap-x-1">
-          <span aria-hidden="true" className="mr-2 text-sm text-ink/80">Greet as</span>
+          <span aria-hidden="true" className="mr-2 text-base text-ink">Greet as</span>
           {greetings.map((x) => {
             const on = x.people === people;
             return (

@@ -1,14 +1,11 @@
 import React from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
 import { ArrowRight, Mail } from 'lucide-react';
-import coupleImage from '../assets/couple.webp';
 import weaveImage from '../assets/weave.webp';
-import { PageHeader } from '../components/PageHeader';
 import { DhakaBand } from '../components/DhakaBand';
 import { ClothDefs, Piece } from '../components/DressPiece';
 import { Dancer } from '../components/SakelaDancers';
-import { ContributeSection } from '../components/ContributeSection';
-import { usePageMeta } from '../hooks/usePageMeta';
+import { WeaveLoom } from '../components/WeaveLoom';
 import { garments, peoples, type Wearer } from '../data';
 
 const EMAIL = 'pranab.rai@coss.org.in';
@@ -17,10 +14,9 @@ const WEARERS: { key: Wearer; label: string }[] = [
   { key: 'men', label: 'Men' },
 ];
 
-// What we wear: each people's dress, for women and for men, laid out flat to pick up.
+// What we wear, a section of the Learn page: each people's dress, for women and for men, laid out flat to pick up.
 // The choice lives in the URL so a family can send someone straight to their own dress.
-export const DressPage: React.FC = () => {
-  usePageMeta('What we wear', 'The dress of the Rai, Limbu, Yakkha and Sunuwar, for women and men, piece by piece and named in our own words.');
+export const DressSection: React.FC = () => {
   const [params, setParams] = useSearchParams();
   const people = peoples.find((p) => p.name.toLowerCase() === params.get('people'))?.name ?? 'Rai';
   const wearer: Wearer = params.get('dress') === 'men' ? 'men' : 'women';
@@ -48,13 +44,6 @@ export const DressPage: React.FC = () => {
 
   return (
     <>
-      <PageHeader
-        title="What we wear"
-        intro="The dress of the Rai, Limbu, Yakkha and Sunuwar, for women and for men. Pick a people, then pick up a piece to learn its name."
-        image={coupleImage}
-        imageAlt="A Kirati man and woman in festival dress on a green hillside"
-        imagePosition="object-[50%_35%]"
-      />
       <ClothDefs />
 
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 md:py-20" aria-label="Dress by people">
@@ -206,15 +195,15 @@ export const DressPage: React.FC = () => {
               <span className="font-semibold">hatti sunr</span>, the elephant&rsquo;s trunk; and in Palpa,{' '}
               <span className="font-semibold">chandramukhi</span>, the moon face.
             </p>
-            <Link to="/#loom-heading" className="mt-8 btn-ghost-light">
+            <a href="#loom-heading" className="mt-8 btn-ghost-light">
               Weave your own
               <ArrowRight className="w-5 h-5" aria-hidden="true" />
-            </Link>
+            </a>
           </div>
         </div>
       </section>
 
-      <ContributeSection ask="what your family wears" subject="Kirati Heart: what my family wears" />
+      <WeaveLoom />
     </>
   );
 };

@@ -150,6 +150,10 @@
     .sakela-upright { animation: dz-circle 40s linear infinite reverse; }
     [data-paused] .sakela-ring,
     [data-paused] .sakela-ring * { animation-play-state: paused !important; }
+    /* Heads and eyes follow the cursor (--lx, --ly in -1..1, set by the footer). The individual
+       rotate and translate properties sit beside the step animations, which only use transform. */
+    .dz-look .dz .dz-head { rotate: calc(var(--lx, 0) * 7deg); }
+    .dz-look .dz .dz-eyes { translate: calc(var(--lx, 0) * 4px) calc(var(--ly, 0) * 3px); }
     /* A dancer shown as a still figure, as on the Dress page. */
     .dz-still .dz * { animation: none !important; }
 

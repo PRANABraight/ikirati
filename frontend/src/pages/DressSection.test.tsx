@@ -1,19 +1,19 @@
 import { render, screen, fireEvent } from '@testing-library/react';
 import { MemoryRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { describe, it, expect } from 'vitest';
-import { DressPage } from './DressPage';
+import { DressSection } from './DressSection';
 
 const Where = () => <output data-testid="where">{useLocation().search}</output>;
 const at = (url: string) =>
   render(
     <MemoryRouter initialEntries={[url]}>
       <Routes>
-        <Route path="/dress" element={<><DressPage /><Where /></>} />
+        <Route path="/dress" element={<><DressSection /><Where /></>} />
       </Routes>
     </MemoryRouter>
   );
 
-describe('DressPage', () => {
+describe('DressSection', () => {
   it('opens on the people and dress named in the link', () => {
     at('/dress?people=sunuwar&dress=men&piece=jalirumal');
     expect(screen.getByRole('tab', { name: /Sunuwar/ })).toHaveAttribute('aria-selected', 'true');

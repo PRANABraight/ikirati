@@ -93,7 +93,7 @@ export const ScriptPanels: React.FC = () => {
                 className={`px-5 py-3 text-left ${on ? 'bg-ink text-cotton' : 'hover:bg-cotton'}`}
               >
                 <span className="block font-display text-xl font-bold">{s.label}</span>
-                <span className={`block text-sm ${on ? 'text-cotton/85' : 'text-ink-muted'}`}>{s.people}</span>
+                <span className={`block text-sm ${on ? 'text-cotton' : 'text-ink-muted'}`}>{s.people}</span>
               </button>
             );
           })}

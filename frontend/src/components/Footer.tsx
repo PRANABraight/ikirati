@@ -1,7 +1,66 @@
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mountain } from 'lucide-react';
 import { DhakaBand } from './DhakaBand';
+import { DancerPair } from './SakelaDancers';
+import { peoples } from '../data';
+
+// One pair dances at a time, a few seconds each, then the row rests before the next round.
+// A click makes that pair dance now; every head turns to follow the cursor.
+const TURN_MS = 4000;
+const RESTS = 2;
+const REACH = 300;
+const clamp = (n: number) => Math.max(-1, Math.min(1, n));
+
+const FooterDancers: React.FC = () => {
+  const [turn, setTurn] = useState(0);
+  const [kick, setKick] = useState(0);
+  const items = useRef<(HTMLLIElement | null)[]>([]);
+
+  useEffect(() => {
+    const id = setInterval(() => setTurn((t) => (t + 1) % (peoples.length + RESTS)), TURN_MS);
+    return () => clearInterval(id);
+  }, [kick]);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let raf = 0;
+    const look = (e: PointerEvent) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        for (const li of items.current) {
+          if (!li) continue;
+          const r = li.getBoundingClientRect();
+          li.style.setProperty('--lx', String(clamp((e.clientX - (r.left + r.width / 2)) / REACH)));
+          li.style.setProperty('--ly', String(clamp((e.clientY - (r.top + r.height * 0.25)) / REACH)));
+        }
+      });
+    };
+    window.addEventListener('pointermove', look);
+    return () => {
+      window.removeEventListener('pointermove', look);
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return (
+    <ul className="max-w-7xl mx-auto px-4 sm:px-6 pb-10 flex justify-center gap-4 sm:gap-10">
+      {peoples.map((p, i) => (
+        <li key={p.name} ref={(el) => { items.current[i] = el; }} className={`dz-look w-1/4 max-w-[9rem] ${i === turn ? '' : 'dz-still'}`}>
+          <button
+            type="button"
+            onClick={() => { setTurn(i); setKick((k) => k + 1); }}
+            aria-label={`Make the ${p.name} dancers dance`}
+            className="block w-full cursor-pointer transition-transform duration-200 ease-out hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marigold"
+          >
+            <DancerPair people={p.name} />
+            <span className="mt-2 block text-center text-sm text-loom-muted">{p.name}</span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+};
 
 export const Footer: React.FC = () => (
   <footer className="bg-loom text-cotton">
@@ -23,7 +82,7 @@ export const Footer: React.FC = () => (
         <h2 className="font-display font-bold text-marigold">Explore</h2>
         <ul className="mt-4 space-y-3">
           <li><Link to="/stories" className="hover:text-marigold">Stories</Link></li>
-          <li><Link to="/dress" className="hover:text-marigold">What we wear</Link></li>
+          <li><Link to="/learn" className="hover:text-marigold">Learn</Link></li>
           <li><Link to="/archive" className="hover:text-marigold">Archive</Link></li>
           <li><Link to="/timeline" className="hover:text-marigold">Timeline</Link></li>
         </ul>
@@ -38,6 +97,7 @@ export const Footer: React.FC = () => (
         </a>
       </div>
     </div>
+    <FooterDancers />
     <div className="border-t border-loom-soft">
       <p className="max-w-7xl mx-auto px-4 sm:px-6 py-6 text-sm text-loom-muted">
         &copy; {new Date().getFullYear()} Kirati Heart. Stories remain with their tellers.

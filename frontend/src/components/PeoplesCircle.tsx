@@ -25,7 +25,7 @@ const CIRCLE_LINE = 'At Sakela the dancers form one great circle. Four peoples, 
 const Name: React.FC<{ name: string; own: string }> = ({ name, own }) => (
   <>
     <span className="block font-display text-xl md:text-4xl lg:text-5xl font-extrabold tracking-tight">{name}</span>
-    <span className="block text-xs md:text-base text-cotton/90">
+    <span className="block text-sm md:text-base text-cotton">
       <span className="hidden md:inline">own name </span>
       <span className="font-bold underline decoration-marigold decoration-2 underline-offset-4">{own}</span>
     </span>
@@ -62,7 +62,7 @@ export const PeoplesCircle: React.FC = () => {
         <div className="md:hidden">
           <h2 className="text-4xl font-extrabold tracking-tight">One circle</h2>
           <p className="mt-3 text-lg text-cotton/90">{line}</p>
-          <p className="mt-2 text-sm text-cotton/80">Underlined: the name each people calls itself.</p>
+          <p className="mt-2 text-base text-cotton">Underlined: the name each people calls itself.</p>
         </div>
 
         {/* The ring itself, at every size. */}
@@ -145,7 +145,7 @@ export const PeoplesCircle: React.FC = () => {
               {sakelaNames.map(([group, name]) => (
                 <li key={group}>
                   <span className="block font-display text-2xl md:text-3xl font-extrabold tracking-tight">{name}</span>
-                  <span className="block text-sm text-cotton/80">{group}</span>
+                  <span className="block text-base text-cotton">{group}</span>
                 </li>
               ))}
             </ul>

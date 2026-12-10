@@ -45,8 +45,7 @@ export const SeasonThread: React.FC<{ today?: Date }> = ({ today = new Date() })
             {dancing ? `${LABEL[prev.turn]} is being danced now.` : `${LABEL[next.turn]} comes in ${days(until)}.`}
           </h2>
           <p className="mt-4 text-lg text-ink-muted">
-            {LABEL[next.turn]} falls on {MEANS[next.turn]}: {fmt(next.date)} this time. Our year turns twice, and
-            wherever we live now, the circle forms again.
+            {LABEL[next.turn]} falls on {MEANS[next.turn]}: about {fmt(next.date)} this time, give or take a day by region. Our year turns twice, with two festivals, Ubhauli and Udhauli, and wherever we live now, the circle forms again.
           </p>
         </div>
 
@@ -76,7 +75,7 @@ export const SeasonThread: React.FC<{ today?: Date }> = ({ today = new Date() })
                 <p className="font-display text-xl font-bold">
                   {LABEL[x.turn]} <span className="font-sans font-normal text-ink-muted">· {fmt(x.date)}</span>
                 </p>
-                <ul className="mt-2 text-sm text-ink-muted space-y-0.5">
+                <ul className="mt-2 text-base text-ink-muted space-y-0.5">
                   {seasonNames[x.turn].map(([people, name]) => (
                     <li key={people}>
                       <span className="font-semibold text-ink">{people}</span> {name}

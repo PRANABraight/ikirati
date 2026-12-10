@@ -6,7 +6,7 @@ import { WovenSash } from './WovenSash';
 const navItems = [
   { path: '/', label: 'Home' },
   { path: '/stories', label: 'Stories' },
-  { path: '/dress', label: 'Dress' },
+  { path: '/learn', label: 'Learn' },
   { path: '/archive', label: 'Archive' },
   { path: '/timeline', label: 'Timeline' },
 ];
