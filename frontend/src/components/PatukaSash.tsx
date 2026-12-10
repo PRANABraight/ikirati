@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { readSash, tileUrl, PATTERNS, SASH_EVENT, type Weave } from '../lib/dhaka';
 
-const HOUSE: Weave = { rows: [...PATTERNS.diamond], ground: 'loom' };
+const HOUSE: Weave = { rows: [...PATTERNS.diamond], ground: 'cotton' };
 
 // The patuka: a woven sash tied under the nav that weaves itself across as you read.
 // Wears the reader's own pattern once they have woven one on the Home loom.

@@ -125,7 +125,7 @@ The site is built the way dhaka cloth is built: solid fields of dhaka red and un
 
 Density is generous but not airy. Text sits on a twelve-column grid inside a 1280px container, like the body of a cloth, while photographs and cloth run past it to one page edge, like a selvedge, alternating sides from section to section. Sections stack as full-width colour blocks rather than floating cards, and stories sit on a shelf of two columns with every third story across the full width. Corners are square everywhere. Original photography is shown full colour and large, set inside woven borders or sitting on a thick dhaka-red or marigold rule, never tinted or overlaid.
 
-Motion has a stepped, loom-like cadence: woven bands weave in left to right in twelve hard steps, once, on page load; on Home the One Circle ring draws itself in once as it scrolls into view; on the Timeline a red thread fills down the spine as you scroll. Modals fade and scale gently. With reduced motion everything is static and fully drawn.
+Motion has a stepped, loom-like cadence: woven bands weave in left to right in twelve hard steps, once, on page load; on Home the One Circle ring draws itself in once as it scrolls into view; in the open arcs of the ring, eight pairs of pixel-woven Sakela dancers (a woman and a man, cotton with marigold and loom details) step between two poses on a 0.9s beat and sway, while the four photographs bob in time; on the Timeline a red thread fills down the spine as you scroll. Modals fade and scale gently. With reduced motion everything is static and fully drawn.
 
 **Key Characteristics:**
 - Whole regions owned by dhaka red or cotton, with the Home first viewport on a marigold (saffron) ground; loom black kept to the footer and band grounds.

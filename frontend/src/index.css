@@ -113,6 +113,47 @@
       --bleed: max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem));
     }
   }
+  /* Sakela: dancers step on the beat (two poses) and sway in pairs. */
+  .sakela-b {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .sakela-sway {
+      animation: sakela-sway 1.8s ease-in-out infinite;
+    }
+    .sakela-a {
+      animation: sakela-beat 0.9s steps(1) var(--beat, 0s) infinite;
+    }
+    .sakela-b {
+      animation: sakela-beat 0.9s steps(1) calc(var(--beat, 0s) - 0.45s) infinite;
+    }
+    .sakela-bob {
+      animation: sakela-bob 0.9s ease-in-out infinite;
+    }
+  }
+  @keyframes sakela-sway {
+    0%,
+    100% {
+      rotate: -5deg;
+    }
+    50% {
+      rotate: 5deg;
+    }
+  }
+  @keyframes sakela-beat {
+    0% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes sakela-bob {
+    50% {
+      translate: 0 -6px;
+    }
+  }
+
   /* Photo set into the cloth: starts and ends on a band edge (lg band = 54px). */
   .cloth-photo {
     height: calc(100% - 108px);

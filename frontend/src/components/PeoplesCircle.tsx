@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { peoples, sakelaNames } from '../data';
 import { DhakaBand } from './DhakaBand';
+import { SakelaDancers } from './SakelaDancers';
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -83,11 +84,12 @@ export const PeoplesCircle: React.FC<{ photos: Photo[] }> = ({ photos }) => {
                 alt={ph.alt}
                 loading="lazy"
                 decoding="async"
-                className={`absolute ${PHOTO_SPOTS[i]} w-[28%] md:w-[30%] aspect-square object-cover border-[3px] border-marigold transition-transform duration-[1400ms] ease-[cubic-bezier(0.65,0,0.35,1)]`}
+                className={`absolute ${PHOTO_SPOTS[i]} w-[28%] md:w-[30%] aspect-square object-cover sakela-bob border-[3px] border-marigold transition-transform duration-[1400ms] ease-[cubic-bezier(0.65,0,0.35,1)]`}
                 style={{ transform: `translate(-50%, -50%) rotate(${turn * -90}deg)` }}
               />
             ))}
           </div>
+          <SakelaDancers />
           <ul>
             {peoples.map((p, i) => (
               <li key={p.name} className={`absolute ${NAME_SPOTS[i]} bg-dhaka px-2 py-1 md:px-4 md:py-2 text-center whitespace-nowrap`}>
