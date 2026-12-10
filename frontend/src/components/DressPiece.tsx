@@ -68,6 +68,15 @@ const vest = (fill: string, coins: boolean) => (
 
 const s = { stroke: INK, strokeWidth: 1.5, strokeLinejoin: 'round' as const };
 
+// A crossover blouse, tied at the front.
+const blouse = (fill: string) => (
+  <>
+    <path d="M32 20 L50 30 L68 20 L90 34 L82 48 L72 43 V72 H28 V43 L18 48 L10 34 Z" fill={fill} {...s} />
+    <path d="M32 20 L62 60" stroke={INK} strokeWidth="1.2" />
+    <path d="M44 38 l-8 4 M56 54 l-8 4" stroke={INK} strokeWidth="1.4" />
+  </>
+);
+
 // Each piece drawn flat, as if laid out on a bed sheet before a festival.
 const PIECES = {
   topi: (
@@ -81,29 +90,19 @@ const PIECES = {
       <path d="M72 64 Q82 80 76 96 M78 62 Q92 76 90 94" fill="none" stroke={INK} strokeWidth="5" strokeLinecap="square" />
       <path d="M72 64 Q82 80 76 96 M78 62 Q92 76 90 94" fill="none" stroke="#f3efe8" strokeWidth="2.6" strokeLinecap="square" />
       <path d="M16 70 L50 10 L84 70 Z" fill="#f3efe8" {...s} />
-      <path d="M16 70 H84 V76 H16 Z" fill="url(#cloth-lozenge-loom)" {...s} />
+      <path d="M16 70 H84 V76 H16 Z" fill="#f3efe8" {...s} />
     </>
   ),
   mekhli: (
     <>
       <path d="M36 6 L50 24 L64 6 L82 13 L74 38 L86 96 L14 96 L26 38 L18 13 Z" fill="url(#cloth-peaks-loom)" {...s} />
-      <path d="M36 6 L62 44" stroke="#f3efe8" strokeWidth="3" />
-      <path d="M36 6 L62 44" stroke={INK} strokeWidth="1" />
+      <path d="M36 6 L62 44" stroke={INK} strokeWidth="1.5" />
     </>
   ),
   sim: (
     <>
-      <path d="M22 14 H78 L90 92 H10 Z" fill="#7d1420" {...s} />
-      <path d="M62 14 L72 92" stroke="#f3efe8" strokeWidth="1.5" />
-      <path d="M22 14 H78 V22 H22 Z" fill="url(#cloth-lozenge-loom)" {...s} />
-    </>
-  ),
-  phaoee: (
-    <>
-      <path d="M10 40 H90 V60 H10 Z" fill="#f2a516" {...s} />
-      <path d="M10 46 H90 M10 54 H90" stroke={INK} strokeWidth="0.6" opacity="0.5" />
-      {fringe(10, 40, 60, -1)}
-      {fringe(90, 40, 60, 1)}
+      <path d="M22 14 H78 L90 92 H10 Z" fill="#b51f2c" {...s} />
+      <path d="M62 14 L72 92" stroke={INK} strokeWidth="1.2" />
     </>
   ),
   ningkheng: (
@@ -145,7 +144,6 @@ const PIECES = {
     <>
       <circle cx="50" cy="50" r="30" fill="none" stroke={INK} strokeWidth="13" />
       <circle cx="50" cy="50" r="30" fill="none" stroke="#b9b0b5" strokeWidth="10" />
-      <circle cx="50" cy="50" r="30" fill="none" stroke="#f3efe8" strokeWidth="1.5" strokeDasharray="2 4" />
     </>
   ),
   // Wound flat, with no hanging tail: the tail is worn only by Mangpa, Mangma, Nakchhong and Mundhum scholars.
@@ -155,13 +153,9 @@ const PIECES = {
       <path d="M18 60 Q48 38 82 50 M20 68 Q50 48 83 60 M30 40 Q56 34 76 44" fill="none" stroke={INK} strokeWidth="1" />
     </>
   ),
-  blouse: (
-    <>
-      <path d="M32 20 L50 30 L68 20 L90 34 L82 48 L72 43 V72 H28 V43 L18 48 L10 34 Z" fill="#7d1420" {...s} />
-      <path d="M32 20 L62 60" stroke="#f3efe8" strokeWidth="1.5" />
-      <path d="M44 38 l-8 4 M50 46 l-8 4 M56 54 l-8 4" stroke="#f2a516" strokeWidth="1.6" />
-    </>
-  ),
+  blouse: blouse('#f3efe8'),
+  'blouse-dhaka': blouse('url(#cloth-lozenge-loom)'),
+  'blouse-blue': blouse('#8cc4e8'),
   shirt: (
     <>
       <path d="M33 8 L50 18 L67 8 L90 22 L84 36 L74 32 L76 94 H24 L26 32 L16 36 L10 22 Z" fill="#f3efe8" {...s} />
@@ -205,7 +199,7 @@ const PIECES = {
   ),
   headband: (
     <>
-      <path d="M8 46 Q50 30 92 46 L92 58 Q50 42 8 58 Z" fill="url(#cloth-lozenge-loom)" {...s} />
+      <path d="M8 46 Q50 30 92 46 L92 58 Q50 42 8 58 Z" fill="#f3efe8" {...s} />
       <path d="M86 56 l4 18 M80 54 l2 18" stroke={INK} strokeWidth="1.5" />
     </>
   ),
@@ -214,6 +208,13 @@ const PIECES = {
       <circle cx="50" cy="50" r="30" fill="#f2a516" {...s} />
       <circle cx="50" cy="50" r="20" fill="none" stroke={INK} strokeWidth="1" strokeDasharray="2 3" />
       <circle cx="50" cy="50" r="7" fill="#b51f2c" {...s} />
+    </>
+  ),
+  // A gold disc with no stone: the sirphul and sunko phul.
+  'disc-gold': (
+    <>
+      <circle cx="50" cy="50" r="30" fill="#e8b84a" {...s} />
+      <circle cx="50" cy="50" r="18" fill="none" stroke={INK} strokeWidth="1" />
     </>
   ),
   purse: (
@@ -243,6 +244,53 @@ const PIECES = {
       {beads(32, 24, 32, 11, '#f3efe8')}
     </>
   ),
+  // Thread flowers (bung) hung on the chest on a cord. Their colours are not recorded.
+  pechuri: (
+    <>
+      <path d="M20 8 Q50 56 80 8" fill="none" stroke={INK} strokeWidth="1.5" />
+      <path d="M50 32 V46" stroke={INK} strokeWidth="2" />
+      {(
+        [
+          [50, 52], [38, 62], [62, 62], [44, 76], [56, 76], [50, 89],
+        ] as const
+      ).map(([cx, cy]) => (
+        <circle key={`${cx}-${cy}`} cx={cx} cy={cy} r="7.5" fill="#fbf8f2" stroke={INK} strokeWidth="1.2" strokeDasharray="1.5 1" />
+      ))}
+    </>
+  ),
+  coat: (
+    <>
+      <path d="M33 8 L50 18 L67 8 L90 22 L84 36 L74 32 L78 94 H22 L26 32 L16 36 L10 22 Z" fill="#1c1718" {...s} />
+      <path d="M50 18 V94 M33 8 L44 40 L50 34 M67 8 L56 40 L50 34" fill="none" stroke="#8a8085" strokeWidth="1.5" />
+    </>
+  ),
+  nesse: (
+    <>
+      {[30, 70].map((cx) => (
+        <g key={cx}>
+          <path d={`M${cx} 22 v10`} stroke={INK} strokeWidth="1.5" />
+          <circle cx={cx} cy="52" r="18" fill="#e8b84a" {...s} />
+          <circle cx={cx} cy="52" r="9" fill="none" stroke={INK} strokeWidth="1" />
+        </g>
+      ))}
+    </>
+  ),
+  namloyee: (
+    <>
+      <path d="M18 10 Q50 70 82 10" fill="none" stroke={INK} strokeWidth="6" />
+      <path d="M18 10 Q50 70 82 10" fill="none" stroke="#d4d8dc" strokeWidth="3.6" />
+      <rect x="36" y="46" width="28" height="28" fill="#d4d8dc" {...s} />
+      <rect x="44" y="54" width="12" height="12" fill="#e0604a" {...s} />
+    </>
+  ),
+  bulaki: (
+    <>
+      <circle cx="50" cy="16" r="7" fill="none" stroke={INK} strokeWidth="2" />
+      <path d="M50 23 V36" stroke={INK} strokeWidth="2" />
+      <path d="M50 36 C66 42 68 66 50 88 C32 66 34 42 50 36 Z" fill="#e8b84a" {...s} />
+      <path d="M50 46 C58 52 58 66 50 78 C42 66 42 52 50 46 Z" fill="none" stroke={INK} strokeWidth="1" />
+    </>
+  ),
   'shawl-red': (
     <>
       <path d="M8 18 H92 L50 86 Z" fill="#b51f2c" {...s} />
@@ -256,9 +304,12 @@ const PIECES = {
 
 export type Shape = keyof typeof PIECES;
 
-/** One piece of dress, drawn flat. Decorative: the name is always given in text beside it. */
-export const Piece: React.FC<{ shape: Shape; className?: string }> = ({ shape, className }) => (
-  <svg viewBox="0 0 100 100" aria-hidden="true" className={className}>
+/**
+ * One piece of dress, drawn flat. Decorative: the name is always given in text beside it.
+ * `plain`: no source records its colour, so it is drawn as line only (see .piece-plain in index.css).
+ */
+export const Piece: React.FC<{ shape: Shape; plain?: boolean; className?: string }> = ({ shape, plain, className = '' }) => (
+  <svg viewBox="0 0 100 100" aria-hidden="true" className={`${plain ? 'piece-plain ' : ''}${className}`}>
     {PIECES[shape]}
   </svg>
 );

@@ -2,7 +2,7 @@ import typography from '@tailwindcss/typography';
 
 /** @type {import('tailwindcss').Config} */
 export default {
-  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
+  content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}', './src/assets/dancers/*.svg'],
   theme: {
     extend: {
       // Dhaka Weave: loom black and dhaka red own whole regions, cotton carries

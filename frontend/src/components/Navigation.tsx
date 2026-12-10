@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Mountain, Menu, X } from 'lucide-react';
-import { PatukaSash } from './PatukaSash';
+import { WovenSash } from './WovenSash';
 
 const navItems = [
   { path: '/', label: 'Home' },
@@ -66,7 +66,7 @@ export const Navigation: React.FC = () => {
           {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
-      <PatukaSash />
+      <WovenSash />
 
       <div
         id="mobile-menu"

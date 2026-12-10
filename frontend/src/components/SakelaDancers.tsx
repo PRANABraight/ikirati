@@ -1,59 +1,33 @@
 import React from 'react';
+import raiWoman from '../assets/dancers/rai-woman.svg?raw';
+import raiMan from '../assets/dancers/rai-man.svg?raw';
+import limbuWoman from '../assets/dancers/limbu-woman.svg?raw';
+import limbuMan from '../assets/dancers/limbu-man.svg?raw';
+import yakkhaWoman from '../assets/dancers/yakkha-woman.svg?raw';
+import yakkhaMan from '../assets/dancers/yakkha-man.svg?raw';
+import sunuwarWoman from '../assets/dancers/sunuwar-woman.svg?raw';
+import sunuwarMan from '../assets/dancers/sunuwar-man.svg?raw';
 
-// Pixel dancers woven on the same thread grid as the bands: W cotton, Y marigold, K loom.
-// Two poses each, swapped on the beat: arms raised, then arms swept out with a step.
-type Pose = readonly string[];
-const COLOR: Record<string, string> = { W: '#f3efe8', Y: '#f2a516', K: '#151114' };
+// A woman and a man of each people, in its own dress. The SVGs are inlined (our own generated
+// files, from frontend/scripts/dancers.mjs) so the ring's data-sili can change their steps.
+const PAIRS: Record<string, [string, string]> = {
+  Rai: [raiWoman, raiMan],
+  Limbu: [limbuWoman, limbuMan],
+  Yakkha: [yakkhaWoman, yakkhaMan],
+  Sunuwar: [sunuwarWoman, sunuwarMan],
+};
 
-const WOMAN: [Pose, Pose] = [
-  [
-    '.....K.....', '....YYY....', '....WWW....', 'W...WWW...W', '.W...W...W.', '..WWWWWWW..', '....WWW....',
-    '....WWW....', '....YYY....', '...WWWWW...', '...WKWKW...', '..WWWWWWW..', '..WKWKWKW..', '..WWWWWWW..', '...W...W...',
-  ],
-  [
-    '.....K.....', '....YYY....', '....WWW....', '...........', '.....W.....', '.WWWWWWWWW.', 'W...WWW...W',
-    '....WWW....', '....YYY....', '...WWWWW...', '...WKWKW...', '..WWWWWWW..', '..WKWKWKW..', '..WWWWWWW..', '..W.....W..',
-  ],
-];
-const MAN: [Pose, Pose] = [
-  [
-    '....WWW....', '....YYY....', '....WWW....', 'W...WWW...W', '.W...W...W.', '..WWWWWWW..', '....WWW....',
-    '....WWW....', '....KKK....', '....WWW....', '....WWW....', '....W.W....', '....W.W....', '...W...W...', '...W...W...',
-  ],
-  [
-    '....WWW....', '....YYY....', '....WWW....', '...........', '.....W.....', '.WWWWWWWWW.', 'W...WWW...W',
-    '....WWW....', '....KKK....', '....WWW....', '....WWW....', '....W.W....', '....W..W...', '....W...W..', '....W......',
-  ],
-];
+const svgBox = '[&>svg]:block [&>svg]:w-full [&>svg]:h-auto';
 
-const rects = (pose: Pose) =>
-  pose.flatMap((row, y) => [...row].map((c, x) => (COLOR[c] ? <rect key={`${x}-${y}`} x={x} y={y} width="1" height="1" fill={COLOR[c]} /> : null)));
-
-const Dancer: React.FC<{ poses: [Pose, Pose]; offbeat: boolean }> = ({ poses, offbeat }) => (
-  <svg viewBox="0 0 11 15" shapeRendering="crispEdges" className="w-6 md:w-9 h-auto drop-shadow-[0_2px_0_rgba(21,17,20,0.35)]" style={{ '--beat': offbeat ? '-0.45s' : '0s' } as React.CSSProperties}>
-    <g className="sakela-a">{rects(poses[0])}</g>
-    <g className="sakela-b">{rects(poses[1])}</g>
-  </svg>
+// One dancer, in the dress of a people: women or men.
+export const Dancer: React.FC<{ people: string; wearer: 'women' | 'men'; className?: string }> = ({ people, wearer, className = '' }) => (
+  <div aria-hidden="true" className={`${svgBox} ${className}`} dangerouslySetInnerHTML={{ __html: PAIRS[people][wearer === 'women' ? 0 : 1] }} />
 );
 
-// The ring's eight open arcs, between each photograph and each people's name.
-const GAPS = Array.from({ length: 8 }, (_, k) => ((22.5 + k * 45) * Math.PI) / 180);
-
-// The Sakela circle: a woman and a man in every open arc of the ring, stepping and swaying on the beat.
-// Still under reduced motion.
-export const SakelaDancers: React.FC = () => (
-  <div aria-hidden="true" className="absolute inset-0 pointer-events-none">
-    {GAPS.map((a, k) => (
-      <div
-        key={k}
-        className="absolute -translate-x-1/2 -translate-y-[85%]"
-        style={{ left: `${50 + 49.5 * Math.cos(a)}%`, top: `${50 + 49.5 * Math.sin(a)}%` }}
-      >
-        <div className="flex sakela-sway" style={{ animationDelay: k % 2 ? '-0.9s' : '0s' }}>
-          <Dancer poses={k % 2 ? MAN : WOMAN} offbeat={false} />
-          <Dancer poses={k % 2 ? WOMAN : MAN} offbeat />
-        </div>
-      </div>
+export const DancerPair: React.FC<{ people: string }> = ({ people }) => (
+  <div aria-hidden="true" className="flex items-end">
+    {PAIRS[people].map((svg, k) => (
+      <div key={k} className={`w-1/2 -mx-[3%] ${svgBox}`} dangerouslySetInnerHTML={{ __html: svg }} />
     ))}
   </div>
 );

@@ -113,46 +113,88 @@
       --bleed: max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem));
     }
   }
-  /* Sakela: dancers step on the beat (two poses) and sway in pairs. */
-  .sakela-b {
-    opacity: 0;
+  /* Sakela dancers (frontend/src/assets/dancers, inlined). Every limb turns about its own joint in
+     the drawing's 250 by 450 frame. The ring's data-sili picks the step; with none picked they keep
+     the basic step, a palm raised on a 1.8s beat. Women turn their heads against the men. */
+  .dz .dz-bob,
+  .dz .dz-head,
+  .dz .dz-up,
+  .dz .dz-low,
+  .dz .dz-legL,
+  .dz .dz-legR {
+    transform-box: view-box;
+    animation-duration: 1.8s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
   }
+  .dz .dz-bob { transform-origin: 125px 405px; }
+  .dz .dz-eyes { transform-box: view-box; transform-origin: 125px 141px; }
+  .dz .dz-head { transform-origin: 125px 195px; }
+  .dz .dz-up { transform-origin: 178px 228px; }
+  .dz .dz-low { transform-origin: 72px 228px; }
+  .dz .dz-legL { transform-origin: 101px 332px; }
+  .dz .dz-legR { transform-origin: 149px 332px; }
   @media (prefers-reduced-motion: no-preference) {
-    .sakela-sway {
-      animation: sakela-sway 1.8s ease-in-out infinite;
-    }
-    .sakela-a {
-      animation: sakela-beat 0.9s steps(1) var(--beat, 0s) infinite;
-    }
-    .sakela-b {
-      animation: sakela-beat 0.9s steps(1) calc(var(--beat, 0s) - 0.45s) infinite;
-    }
-    .sakela-bob {
-      animation: sakela-bob 0.9s ease-in-out infinite;
-    }
+    /* The basic Sakela step: sway from foot to foot, knees giving twice a beat. */
+    .dz .dz-bob { animation-name: dz-sway; }
+    .dz .dz-eyes { animation: dz-blink 4.2s ease-in-out infinite; }
+    .dz .dz-head { animation-name: dz-tilt; }
+    .dz-woman .dz-head { animation-direction: reverse; }
+    .dz .dz-up { animation-name: dz-wave; animation-duration: 0.9s; }
+    .dz .dz-low { animation-name: dz-swing; }
+    .dz .dz-legL { animation-name: dz-stepL; }
+    .dz .dz-legR { animation-name: dz-stepR; }
+
+    /* The circle travels anticlockwise, one round in 40s; each pair turns back to stay upright. */
+    .sakela-ring { animation: dz-circle 40s linear infinite; }
+    .sakela-upright { animation: dz-circle 40s linear infinite reverse; }
+    [data-paused] .sakela-ring,
+    [data-paused] .sakela-ring * { animation-play-state: paused !important; }
+    /* A dancer shown as a still figure, as on the Dress page. */
+    .dz-still .dz * { animation: none !important; }
+
+    /* Sowing: bend to the earth, the high hand flings seed out and down, the low hand digs. */
+    [data-sili='sowing'] .dz .dz-bob { animation-name: dz-bend; animation-duration: 1.8s; }
+    [data-sili='sowing'] .dz .dz-up { animation-name: dz-fling; animation-duration: 1.8s; }
+    [data-sili='sowing'] .dz .dz-low { animation-name: dz-dig; }
+    /* Harvest: the low hand cuts in a quick sweep, the high hand lifts the sheaf to the shoulder. */
+    [data-sili='harvest'] .dz .dz-bob { animation-name: dz-bend; animation-duration: 1.8s; }
+    [data-sili='harvest'] .dz .dz-up { animation-name: dz-lift; animation-duration: 1.8s; }
+    [data-sili='harvest'] .dz .dz-low { animation-name: dz-cut; }
+    /* Daily work: both hands pound in turn, as at the dhiki and the mortar. */
+    [data-sili='home'] .dz .dz-up { animation-name: dz-pound; }
+    [data-sili='home'] .dz .dz-low { animation-name: dz-pound-low; animation-duration: 0.9s; }
+    [data-sili='home'] .dz .dz-bob { animation-name: dz-dip; animation-duration: 1.8s; }
+    /* Birds and animals: the hand flaps, the head pecks, both feet hop. */
+    [data-sili='wild'] .dz .dz-up { animation-name: dz-flap; animation-duration: 0.45s; }
+    [data-sili='wild'] .dz .dz-head { animation-name: dz-peck; animation-duration: 0.9s; }
+    [data-sili='wild'] .dz .dz-bob,
+    [data-sili='wild'] .dz .dz-legL,
+    [data-sili='wild'] .dz .dz-legR { animation-name: dz-hop; animation-duration: 0.9s; }
   }
-  @keyframes sakela-sway {
-    0%,
-    100% {
-      rotate: -5deg;
-    }
-    50% {
-      rotate: 5deg;
-    }
+  @keyframes dz-circle { to { transform: rotate(-360deg); } }
+  @keyframes dz-sway {
+    0%, 100% { transform: rotate(-3deg); }
+    25%, 75% { transform: translateY(6px); }
+    50% { transform: rotate(3deg); }
   }
-  @keyframes sakela-beat {
-    0% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0;
-    }
-  }
-  @keyframes sakela-bob {
-    50% {
-      translate: 0 -6px;
-    }
-  }
+  @keyframes dz-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.08); } }
+  @keyframes dz-tilt { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+  @keyframes dz-wave { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+  @keyframes dz-swing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+  @keyframes dz-stepL { 0%, 50%, 100% { transform: translateY(0); } 25% { transform: translateY(-6px); } }
+  @keyframes dz-stepR { 0%, 50%, 100% { transform: translateY(0); } 75% { transform: translateY(-6px); } }
+  @keyframes dz-bend { 0%, 100% { transform: translateY(0); } 45%, 60% { transform: translateY(14px); } }
+  @keyframes dz-fling { 0%, 100% { transform: rotate(-8deg); } 45% { transform: rotate(60deg); } 60% { transform: rotate(52deg); } }
+  @keyframes dz-dig { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(34deg); } }
+  @keyframes dz-cut { 0%, 100% { transform: rotate(-12deg); } 25% { transform: rotate(46deg); } 40% { transform: rotate(46deg); } }
+  @keyframes dz-lift { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(-22deg); } }
+  @keyframes dz-pound { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(38deg); } }
+  @keyframes dz-pound-low { 0%, 100% { transform: rotate(30deg); } 50% { transform: rotate(-10deg); } }
+  @keyframes dz-dip { 0%, 50%, 100% { transform: translateY(0); } 25%, 75% { transform: translateY(8px); } }
+  @keyframes dz-flap { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(26deg); } }
+  @keyframes dz-peck { 0%, 100% { transform: rotate(-3deg); } 30% { transform: rotate(10deg) translateY(4px); } 60% { transform: rotate(-8deg); } }
+  @keyframes dz-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } }
 
   /* Photo set into the cloth: starts and ends on a band edge (lg band = 54px). */
   .cloth-photo {
@@ -189,3 +231,7 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Dress whose colour no source records is drawn in line only: one paper fill, ink lines. */
+.piece-plain [fill]:not([fill='none']) { fill: #fbf8f2; }
+.piece-plain [stroke]:not([stroke='none']) { stroke: #1e1a1d; }

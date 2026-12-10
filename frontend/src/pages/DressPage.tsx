@@ -6,6 +6,7 @@ import weaveImage from '../assets/weave.webp';
 import { PageHeader } from '../components/PageHeader';
 import { DhakaBand } from '../components/DhakaBand';
 import { ClothDefs, Piece } from '../components/DressPiece';
+import { Dancer } from '../components/SakelaDancers';
 import { ContributeSection } from '../components/ContributeSection';
 import { usePageMeta } from '../hooks/usePageMeta';
 import { garments, peoples, type Wearer } from '../data';
@@ -26,7 +27,7 @@ export const DressPage: React.FC = () => {
   const pieces = garments.filter((g) => g.people === people && g.wearer === wearer);
   const picked = pieces.find((g) => g.key === params.get('piece')) ?? pieces[0];
   const own = peoples.find((p) => p.name === people)!.own;
-  const unsure = pieces.some((g) => g.unconfirmed);
+  const unsure = pieces.length > 0 && pieces.every((g) => g.unconfirmed);
   const whose = `${people} ${wearer === 'women' ? "women's" : "men's"} dress`;
 
   const choose = (next: { people?: string; dress?: Wearer; piece?: string }) => {
@@ -136,10 +137,11 @@ export const DressPage: React.FC = () => {
                         type="button"
                         aria-pressed={on}
                         onClick={() => choose({ piece: g.key })}
-                        className={`group w-full flex flex-col items-center gap-1 sm:gap-2 p-2 sm:p-3 pb-3 sm:pb-4 transition-colors ${on ? 'bg-marigold' : 'bg-cotton hover:bg-cotton-deep'}`}
+                        className={`group w-full h-full flex flex-col items-center gap-1 sm:gap-2 p-2 sm:p-3 pb-3 sm:pb-4 transition-colors ${on ? 'bg-marigold' : 'bg-cotton hover:bg-cotton-deep'}`}
                       >
                         <Piece
                           shape={g.shape}
+                          plain={g.plain}
                           className={`w-full aspect-square transition-transform duration-300 ease-out ${on ? '-rotate-3 scale-105' : 'group-hover:-translate-y-1 group-hover:-rotate-2'}`}
                         />
                         <span className="font-display font-bold text-sm sm:text-lg text-center leading-tight">{g.name}</span>
@@ -150,12 +152,17 @@ export const DressPage: React.FC = () => {
               </ul>
               <div className="md:col-span-5">
                 <div key={picked.key} aria-live="polite" className="md:sticky md:top-28">
-                  <div aria-hidden="true" className="hidden md:block w-56 lg:w-64 aspect-square bg-cotton-deep border-2 border-ink p-6 mb-6">
-                    <Piece shape={picked.shape} className="w-full h-full -rotate-3 animate-lift" />
+                  {/* The whole dress, worn, beside the piece picked up. Held still: this page is for reading. */}
+                  <div className="flex items-end gap-4 mb-6">
+                    <Dancer people={people} wearer={wearer} className="dz-still w-24 md:w-36 shrink-0" />
+                    <div aria-hidden="true" className="hidden md:block w-40 lg:w-48 aspect-square bg-cotton-deep border-2 border-ink p-5">
+                      <Piece shape={picked.shape} plain={picked.plain} className="w-full h-full -rotate-3 animate-lift" />
+                    </div>
                   </div>
                   <p className="font-display text-4xl md:text-5xl font-extrabold tracking-tight">{picked.name}</p>
                   {picked.also && <p className="mt-1 text-ink-muted">also called {picked.also}</p>}
                   {picked.unconfirmed && <p className="mt-2 font-semibold text-dhaka">Not yet confirmed by a {people} family</p>}
+                  {picked.plain && <p className="mt-2 text-ink-muted">No source records its colour, so it is drawn in line only.</p>}
                   <p className="mt-4 text-lg max-w-prose">{picked.gloss}</p>
                   <p className="mt-2 font-semibold">
                     {people} {wearer}

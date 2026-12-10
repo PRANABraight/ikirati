@@ -3,9 +3,9 @@ import { readSash, tileUrl, PATTERNS, SASH_EVENT, type Weave } from '../lib/dhak
 
 const HOUSE: Weave = { rows: [...PATTERNS.diamond], ground: 'cotton' };
 
-// The patuka: a woven sash tied under the nav that weaves itself across as you read.
+// A woven sash tied under the nav that weaves itself across as you read.
 // Wears the reader's own pattern once they have woven one on the Home loom.
-export const PatukaSash: React.FC = () => {
+export const WovenSash: React.FC = () => {
   const [weave, setWeave] = useState<Weave>(() => readSash() ?? HOUSE);
   const fill = useRef<HTMLDivElement>(null);
 

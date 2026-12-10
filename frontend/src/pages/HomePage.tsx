@@ -4,10 +4,6 @@ import { ArrowRight } from 'lucide-react';
 import elderPortrait from '../assets/festival1.webp';
 import weaveImage from '../assets/weave.webp';
 import danceImage from '../assets/elder.jpg';
-import drummerImage from '../assets/festival.webp';
-import weddingImage from '../assets/wedding.webp';
-import topiImage from '../assets/man2.webp';
-import headdressImage from '../assets/man3.webp';
 import { DhakaBand } from '../components/DhakaBand';
 import { GreetingPicker } from '../components/GreetingPicker';
 import { ClothPanel } from '../components/ClothPanel';
@@ -29,12 +25,6 @@ type StoryDoc = { title: string; text: string; author?: string; image: unknown }
 
 const LATEST_QUERY = `*[_type == "story" && source == "legend"] | order(_createdAt desc)[0...3]{title, text, author, image}`;
 
-const CIRCLE_PHOTOS = [
-  { src: drummerImage, alt: 'A Kirati elder drumming in a white robe and feathered headdress' },
-  { src: topiImage, alt: 'A Kirati man in a dhaka topi and woven sash' },
-  { src: weddingImage, alt: 'A Kirati bride and groom in traditional dress' },
-  { src: headdressImage, alt: 'A Kirati man in a tasselled headdress and striped shawl' },
-];
 
 export const HomePage: React.FC = () => {
   usePageMeta();
@@ -79,7 +69,7 @@ export const HomePage: React.FC = () => {
 
       <SeasonThread />
 
-      <PeoplesCircle photos={CIRCLE_PHOTOS} />
+      <PeoplesCircle />
 
       <WhatWeWear />
 

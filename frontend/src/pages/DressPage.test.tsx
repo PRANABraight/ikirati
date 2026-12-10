@@ -29,9 +29,9 @@ describe('DressPage', () => {
     expect(screen.getByRole('button', { name: /Sayabung/ })).toBeInTheDocument();
   });
 
-  it('asks families to confirm what comes from a single source', () => {
-    at('/dress?people=yakkha&dress=women');
-    expect(screen.getByRole('link', { name: /Help us check/ })).toBeInTheDocument();
-    expect(screen.getByText('Not yet confirmed by a Yakkha family')).toBeInTheDocument();
+  it('labels what comes from a single source, and what has no recorded colour', () => {
+    at('/dress?people=rai&dress=women&piece=tangrima');
+    expect(screen.getByText('Not yet confirmed by a Rai family')).toBeInTheDocument();
+    expect(screen.getByText(/No source records its colour/)).toBeInTheDocument();
   });
 });

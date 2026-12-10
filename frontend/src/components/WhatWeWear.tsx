@@ -35,7 +35,7 @@ export const WhatWeWear: React.FC = () => (
               to={`/dress?people=${g.people.toLowerCase()}&dress=${g.wearer}&piece=${g.key}`}
               className="group h-full flex flex-col items-center gap-1 p-2 sm:p-3 pb-3 bg-cotton hover:bg-marigold transition-colors"
             >
-              <Piece shape={g.shape} className="w-full aspect-square transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:-rotate-3" />
+              <Piece shape={g.shape} plain={g.plain} className="w-full aspect-square transition-transform duration-300 ease-out group-hover:-translate-y-1 group-hover:-rotate-3" />
               <span className="font-display font-bold text-sm sm:text-base text-center leading-tight">{g.name}</span>
               <span className="text-xs sm:text-sm text-ink-muted group-hover:text-ink text-center">
                 {g.people} {g.wearer}

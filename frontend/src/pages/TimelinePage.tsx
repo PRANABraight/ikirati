@@ -21,7 +21,7 @@ const ICONS: Record<string, React.ElementType> = {
 
 const ERAS = [
   { label: 'The first hills', from: 0, to: 2, pattern: 'peaks' as const, image: lakeImage, alt: 'A yak beside a glacial lake below snow peaks' },
-  { label: 'Clans and script', from: 2, to: 4, pattern: 'diamond' as const, image: shawlImage, alt: 'A Kirati man in a tasselled headdress and woven shawl' },
+  { label: 'Clans and script', from: 2, to: 4, pattern: 'diamond' as const, image: shawlImage, alt: 'A Kirati man in a tasselled cap with peacock feathers and a striped jacket' },
   { label: 'The modern era', from: 4, to: timeline.length, pattern: 'lozenge' as const, image: weddingImage, alt: 'A Kirati bride and groom in traditional dress' },
 ];
 
