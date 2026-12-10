@@ -100,7 +100,7 @@ export type Greeting = {
 };
 export const greetings: Greeting[] = [
   { people: 'Limbu', word: 'Sewaro', script: 'ᤛᤣᤘᤠᤖᤥ', lang: 'lif', font: 'font-limbu', note: 'Written in Sirijunga. Kenubi is also heard; at parting, semmuī sewāro.' },
-  { people: 'Rai', word: 'Sewaro', script: 'सेवारो', lang: 'und-Deva', note: 'Written here in Devanagari. If you write it in the Kirat Rai script, show us how.' },
+  { people: 'Rai', word: 'Sewaro', script: '𖵠𖵧𖵟𖵣𖵝𖵩', lang: 'und-Krai', font: 'font-kiratrai', note: 'Written in the Kirat Rai script; in Devanagari, सेवारो. If your family writes it differently, show us how.' },
   { people: 'Yakkha', note: 'How does your family greet? Teach us, and we will put it here in your words.' },
   { people: 'Sunuwar', note: 'How does your family greet? Teach us, and we will put it here, in Jenticha if you write it.' },
 ];
