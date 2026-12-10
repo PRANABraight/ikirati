@@ -13,7 +13,7 @@ interface PageHeaderProps {
 // Compact header for inner pages: content starts within the first screen.
 export const PageHeader: React.FC<PageHeaderProps> = ({ title, intro, image, imageAlt, imagePosition = 'object-top' }) => (
   <header className="bg-dhaka text-cotton">
-    <DhakaBand size="sm" pattern="peaks" weave />
+    <DhakaBand size="sm" pattern="lozenge" weave />
     <div className="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 md:gap-8 items-stretch">
       <div className="md:col-span-7 py-12 md:py-20 self-center">
         <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight leading-[0.95]">{title}</h1>

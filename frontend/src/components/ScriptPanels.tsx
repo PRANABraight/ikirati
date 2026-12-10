@@ -74,7 +74,7 @@ export const ScriptPanels: React.FC = () => {
 
   return (
     <section className="bg-cotton-deep" aria-labelledby="letters-heading">
-      <DhakaBand size="sm" pattern="peaks" />
+      <DhakaBand size="sm" pattern="diamond" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24">
         <h2 id="letters-heading" className="text-4xl md:text-6xl font-extrabold tracking-tight">Written in our own letters</h2>
         <div role="tablist" aria-label="Kirati scripts" onKeyDown={onKey} className="mt-10 flex flex-wrap border-b-4 border-ink">

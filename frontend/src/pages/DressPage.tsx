@@ -182,7 +182,7 @@ export const DressPage: React.FC = () => {
 
       {/* The cloth itself. */}
       <section className="bg-cotton-deep" aria-labelledby="cloth-heading">
-        <DhakaBand size="sm" pattern="lozenge" ground="cotton" />
+        <DhakaBand size="sm" pattern="lozenge" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 md:gap-12">
           <div className="md:col-span-5 bleed-l -mr-4 sm:-mr-6 md:mr-0 order-last md:order-first">
             <img src={weaveImage} alt="Hands weaving dhaka cloth on a loom" loading="lazy" decoding="async" className="w-full h-64 md:h-full md:min-h-[32rem] object-cover border-b-8 md:border-b-0 md:border-r-8 border-dhaka" />

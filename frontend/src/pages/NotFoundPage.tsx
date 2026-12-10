@@ -7,7 +7,7 @@ export const NotFoundPage: React.FC = () => {
   usePageMeta('Page Not Found');
   return (
     <section className="bg-dhaka text-cotton">
-      <DhakaBand size="sm" pattern="peaks" weave />
+      <DhakaBand size="sm" pattern="lozenge" weave />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-24 md:py-32">
         <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight max-w-3xl">This path doesn't lead anywhere.</h1>
         <p className="mt-6 text-lg text-cotton/85 max-w-md">Error 404. Head back home and keep exploring our stories.</p>

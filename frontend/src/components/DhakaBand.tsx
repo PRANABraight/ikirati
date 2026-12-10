@@ -12,7 +12,7 @@ interface DhakaBandProps {
   className?: string;
 }
 
-export const DhakaBand: React.FC<DhakaBandProps> = ({ size = 'md', weave = false, pattern = 'diamond', ground = 'loom', className = '' }) => {
+export const DhakaBand: React.FC<DhakaBandProps> = ({ size = 'md', weave = false, pattern = 'diamond', ground = 'cotton', className = '' }) => {
   const cell = CELL[size];
   return (
     <div

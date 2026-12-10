@@ -14,7 +14,7 @@ const SAMPLE = peoples.flatMap((p) =>
 export const WhatWeWear: React.FC = () => (
   <section aria-labelledby="wear-heading">
     <ClothDefs />
-    <DhakaBand size="sm" pattern="lozenge" ground="cotton" />
+    <DhakaBand size="sm" pattern="lozenge" />
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24">
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>

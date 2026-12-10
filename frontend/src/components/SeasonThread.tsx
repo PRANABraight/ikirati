@@ -38,7 +38,7 @@ export const SeasonThread: React.FC<{ today?: Date }> = ({ today = new Date() })
 
   return (
     <section aria-labelledby="season-heading">
-      <DhakaBand size="sm" pattern="peaks" />
+      <DhakaBand size="sm" pattern="lozenge" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 md:py-20 grid gap-8 md:grid-cols-12 items-end">
         <div className="md:col-span-5">
           <h2 id="season-heading" className="text-3xl md:text-5xl font-extrabold tracking-tight">

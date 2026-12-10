@@ -121,7 +121,7 @@ export const WeaveLoom: React.FC = () => {
 
   return (
     <section className="bg-cotton-deep" aria-labelledby="loom-heading">
-      <DhakaBand size="sm" pattern="diamond" ground="cotton" />
+      <DhakaBand size="sm" pattern="diamond" />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 md:pt-24 grid gap-10 md:gap-14 md:grid-cols-12">
         <div className="md:col-span-5 md:order-2">
           <h2 id="loom-heading" className="text-4xl md:text-6xl font-extrabold tracking-tight">Weave your own dhaka</h2>
