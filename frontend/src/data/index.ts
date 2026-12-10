@@ -1,27 +1,3 @@
-import festival1 from '../assets/festival1.webp';
-import mountain from '../assets/mountain.webp';
-import kiraticraft from '../assets/kiraticraft.webp';
-
-export const stories = [
-  {
-    image: festival1,
-    title: "The Ancient Festivals",
-    text: "Every harvest season, our ancestors would gather on the hilltops to celebrate the bounty of the land. These traditions connected us to the earth and each other.",
-    author: "Hang"
-  },
-  {
-    image: mountain,
-    title: "Songs of the Mountains",
-    text: "The melodies passed down through generations tell stories of love, loss, and hope. They echo through our valleys like prayers to the wind.",
-    author: "Hang"
-  },
-  {
-    image: kiraticraft,
-    title: "Crafts of Our Grandmothers",
-    text: "Each woven pattern, each carved symbol carries the wisdom of our people. These hands created beauty from the simplest materials.",
-    author: "Hang"
-  }
-];
 
 export const timeline = [
   {
@@ -40,7 +16,7 @@ export const timeline = [
     year: "14th-17th Century",
     event: "Development of distinct Kirati clans and cultural practices",
     icon: "Users",
-    description: "During this period, the various Kirati clans such as Rai, Limbu, Yakkha, and Sunuwar solidified their distinct identities. They developed unique dialects, rituals, and social structures, while maintaining shared cultural elements like the Mundhum religious tradition."
+    description: "During this period, the various Kirati clans such as Rai, Limbu, Yakkha, and Sunuwar solidified their distinct identities. They developed unique dialects, rituals, and social structures, while maintaining shared cultural elements like the Mundhum, the oral scripture and ritual tradition."
   },
   {
     year: "18th Century",

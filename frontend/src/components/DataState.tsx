@@ -1,43 +1,45 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { RefreshCw } from 'lucide-react';
 
 export const LoadingSection: React.FC<{ label?: string }> = ({ label = 'Loading content' }) => (
-  <div role="status" aria-label={label} className="py-24 px-6">
-    <div className="max-w-7xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-      {[0, 1, 2].map((i) => (
-        <div key={i} className="bg-white rounded-2xl shadow-lg overflow-hidden animate-pulse">
-          <div className="h-64 bg-green-100" />
-          <div className="p-8 space-y-4">
-            <div className="h-6 bg-green-100 rounded w-3/4" />
-            <div className="h-4 bg-green-50 rounded" />
-            <div className="h-4 bg-green-50 rounded w-5/6" />
-          </div>
+  <div role="status" aria-label={label} className="py-12 space-y-8">
+    {[0, 1, 2].map((i) => (
+      <div key={i} className="grid md:grid-cols-12 gap-6 animate-pulse border-b-2 border-ink/10 pb-8">
+        <div className="md:col-span-4 h-48 bg-cotton-deep" />
+        <div className="md:col-span-8 space-y-4">
+          <div className="h-8 bg-cotton-deep w-2/3" />
+          <div className="h-4 bg-cotton-deep" />
+          <div className="h-4 bg-cotton-deep w-5/6" />
         </div>
-      ))}
-    </div>
+      </div>
+    ))}
   </div>
 );
 
 export const ErrorSection: React.FC<{ onRetry: () => void; message?: string }> = ({
   onRetry,
-  message = "We couldn't load this content. Please check your connection and try again.",
+  message = "This part of the collection didn't load.",
 }) => (
-  <div role="alert" className="py-24 px-6 text-center">
-    <p className="text-green-800 text-lg mb-8 max-w-md mx-auto">{message}</p>
-    <button
-      onClick={onRetry}
-      className="inline-flex items-center gap-2 bg-green-900 text-white px-8 py-3 rounded-full font-bold hover:bg-green-800 transition-colors"
-    >
-      <RefreshCw className="w-4 h-4" />
-      Try Again
-    </button>
+  <div role="alert" className="py-16 border-y-2 border-dhaka">
+    <h2 className="text-3xl font-extrabold">{message}</h2>
+    <p className="mt-3 text-ink-muted max-w-lg">
+      It may be a slow connection or a problem on our side. Try again, or read our history while you wait.
+    </p>
+    <div className="mt-8 flex flex-wrap gap-3">
+      <button onClick={onRetry} className="btn-primary">
+        <RefreshCw className="w-5 h-5" aria-hidden="true" />
+        Try again
+      </button>
+      <Link to="/timeline" className="btn-ghost-light">Read the timeline</Link>
+    </div>
   </div>
 );
 
 export const EmptySection: React.FC<{ message?: string }> = ({
-  message = 'Content is coming soon. Check back as our community archive grows.',
+  message = 'Nothing here yet. Check back as the collection grows.',
 }) => (
-  <div className="py-24 px-6 text-center">
-    <p className="text-green-700 text-lg max-w-md mx-auto">{message}</p>
+  <div className="py-16 border-y-2 border-ink/10">
+    <p className="text-xl max-w-lg">{message}</p>
   </div>
 );

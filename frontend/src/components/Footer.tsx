@@ -1,49 +1,46 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mountain } from 'lucide-react';
+import { DhakaBand } from './DhakaBand';
 
-export const Footer: React.FC = () => {
-  return (
-    <footer className="bg-green-900 text-white py-16 px-6 relative overflow-hidden">
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
-
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="grid md:grid-cols-4 gap-12 mb-12">
-          <div className="col-span-1 md:col-span-1">
-            <Link to="/" className="flex items-center gap-2 mb-6 group">
-              <Mountain className="w-10 h-10 text-amber-400 group-hover:text-amber-300 transition-colors" />
-              <span className="font-bold text-2xl tracking-tight text-white group-hover:text-amber-100 transition-colors">
-                Kirati<span className="text-amber-400">Heart</span>
-              </span>
-            </Link>
-            <p className="text-green-200 leading-relaxed mb-6">
-              Preserving the rich tapestry of Kirati culture, weaving together stories, traditions, and memories for future generations.
-            </p>
-          </div>
-
-          <div>
-            <h4 className="font-bold text-lg mb-6 text-amber-400">Discover</h4>
-            <ul className="space-y-4 text-green-200">
-              <li><Link to="/stories" className="hover:text-white transition-colors">Stories</Link></li>
-              <li><Link to="/timeline" className="hover:text-white transition-colors">Timeline</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-bold text-lg mb-6 text-amber-400">Resources</h4>
-            <ul className="space-y-4 text-green-200">
-              <li><Link to="/archive" className="hover:text-white transition-colors">Archive</Link></li>
-              <li><a href="mailto:pranab.rai@coss.org.in" className="hover:text-white transition-colors">Contact Us</a></li>
-            </ul>
-          </div>
-        </div>
-
-        <div className="border-t border-green-800 pt-8 flex flex-col md:flex-row justify-between items-center text-green-400 text-sm">
-          <p>&copy; 2025 Kirati Heritage Community. All rights reserved.</p>
-          <div className="flex gap-6 mt-4 md:mt-0"></div>
-        </div>
+export const Footer: React.FC = () => (
+  <footer className="bg-loom text-cotton">
+    <DhakaBand size="sm" />
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid gap-10 md:grid-cols-12">
+      <div className="md:col-span-5">
+        <Link to="/" className="inline-flex items-center gap-2 font-display font-extrabold text-2xl tracking-tight">
+          <Mountain className="w-7 h-7 text-marigold" aria-hidden="true" />
+          <span>
+            Kirati<span className="text-marigold">Heart</span>
+          </span>
+        </Link>
+        <p className="mt-4 text-loom-muted max-w-sm">
+          A personal project by a Kirati maintainer, gathering our stories, songs, recipes and history so they are
+          not lost.
+        </p>
       </div>
-    </footer>
-  );
-};
+      <div className="md:col-span-3">
+        <h2 className="font-display font-bold text-marigold">Explore</h2>
+        <ul className="mt-4 space-y-3">
+          <li><Link to="/stories" className="hover:text-marigold">Stories</Link></li>
+          <li><Link to="/archive" className="hover:text-marigold">Archive</Link></li>
+          <li><Link to="/timeline" className="hover:text-marigold">Timeline</Link></li>
+        </ul>
+      </div>
+      <div className="md:col-span-4">
+        <h2 className="font-display font-bold text-marigold">Contribute</h2>
+        <p className="mt-4 text-loom-muted">
+          Stories stay with the people who tell them. Every teller is credited by name.
+        </p>
+        <a href="mailto:pranab.rai@coss.org.in" className="mt-3 inline-block underline underline-offset-4 hover:text-marigold">
+          pranab.rai@coss.org.in
+        </a>
+      </div>
+    </div>
+    <div className="border-t border-loom-soft">
+      <p className="max-w-7xl mx-auto px-4 sm:px-6 py-6 text-sm text-loom-muted">
+        &copy; {new Date().getFullYear()} Kirati Heart. Stories remain with their tellers.
+      </p>
+    </div>
+  </footer>
+);

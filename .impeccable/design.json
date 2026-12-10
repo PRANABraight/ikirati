@@ -1,0 +1,449 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T14:06:29+00:00",
+  "title": "Design System: Kirati Heart",
+  "seededFrom": {
+    "world": "Dhaka Weave",
+    "ref": "seed:4914e239a24b80b7"
+  },
+  "extensions": {
+    "colorMeta": {
+      "loom": {
+        "role": "neutral",
+        "displayName": "Loom Black",
+        "canonical": "#151114",
+        "oklch": "oklch(18.4% 0.009 335)",
+        "tonalRamp": [
+          "#0d0a0d",
+          "#282427",
+          "#444143",
+          "#636063",
+          "#848183",
+          "#a7a4a6",
+          "#cac8ca",
+          "#efeeef"
+        ]
+      },
+      "loom-soft": {
+        "role": "neutral",
+        "displayName": "Loom Shadow",
+        "canonical": "#231c21",
+        "oklch": "oklch(23.7% 0.014 336)",
+        "tonalRamp": [
+          "#0f090d",
+          "#2a2328",
+          "#464044",
+          "#655f63",
+          "#868084",
+          "#a8a3a7",
+          "#cbc8ca",
+          "#f0edef"
+        ]
+      },
+      "loom-muted": {
+        "role": "neutral",
+        "displayName": "Loom Mist",
+        "canonical": "#b9b0b5",
+        "oklch": "oklch(76.6% 0.012 343)",
+        "tonalRamp": [
+          "#0d0a0c",
+          "#272426",
+          "#454043",
+          "#655f62",
+          "#878084",
+          "#aba2a7",
+          "#cfc6cb",
+          "#f4ecf0"
+        ]
+      },
+      "dhaka": {
+        "role": "primary",
+        "displayName": "Dhaka Red",
+        "canonical": "#b51f2c",
+        "oklch": "oklch(50.1% 0.183 23)",
+        "tonalRamp": [
+          "#240000",
+          "#4f0006",
+          "#7e0717",
+          "#b11d2b",
+          "#ce5655",
+          "#e68681",
+          "#fcb4af",
+          "#ffe2de"
+        ]
+      },
+      "dhaka-deep": {
+        "role": "primary",
+        "displayName": "Deep Dhaka",
+        "canonical": "#7d1420",
+        "oklch": "oklch(38.5% 0.138 21)",
+        "tonalRamp": [
+          "#280000",
+          "#500008",
+          "#7b121f",
+          "#994142",
+          "#b66968",
+          "#d29290",
+          "#ecbbb9",
+          "#ffe5e4"
+        ]
+      },
+      "cotton": {
+        "role": "neutral",
+        "displayName": "Unbleached Cotton",
+        "canonical": "#f3efe8",
+        "oklch": "oklch(95.3% 0.010 82)",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#43423f",
+          "#63615d",
+          "#84827d",
+          "#a8a59f",
+          "#ccc9c2",
+          "#f2eee7"
+        ]
+      },
+      "cotton-deep": {
+        "role": "neutral",
+        "displayName": "Washed Cotton",
+        "canonical": "#e6dfd4",
+        "oklch": "oklch(90.6% 0.017 79)",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272521",
+          "#45423d",
+          "#64615b",
+          "#86827a",
+          "#aaa49b",
+          "#cfc8be",
+          "#f4eee3"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#1e1a1d",
+        "oklch": "oklch(22.4% 0.008 334)",
+        "tonalRamp": [
+          "#0d0a0c",
+          "#282427",
+          "#444143",
+          "#636063",
+          "#848183",
+          "#a7a4a6",
+          "#cac8ca",
+          "#efeeef"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "#5a5257",
+        "oklch": "oklch(44.8% 0.013 340)",
+        "tonalRamp": [
+          "#0d0a0c",
+          "#282327",
+          "#474044",
+          "#665f63",
+          "#878084",
+          "#a9a3a6",
+          "#ccc8ca",
+          "#f0edef"
+        ]
+      },
+      "marigold": {
+        "role": "secondary",
+        "displayName": "Marigold Thread",
+        "canonical": "#f2a516",
+        "oklch": "oklch(77.8% 0.160 75)",
+        "tonalRamp": [
+          "#180600",
+          "#3a1d00",
+          "#5f3800",
+          "#865500",
+          "#b07400",
+          "#dc9508",
+          "#ffb947",
+          "#ffe185"
+        ]
+      },
+      "magenta": {
+        "role": "tertiary",
+        "displayName": "Magenta Thread",
+        "canonical": "#c2185b",
+        "oklch": "oklch(53.1% 0.202 6)",
+        "tonalRamp": [
+          "#240006",
+          "#4f001c",
+          "#7e0036",
+          "#b01051",
+          "#d54873",
+          "#ee7b98",
+          "#ffabbf",
+          "#ffdae7"
+        ]
+      },
+      "leaf": {
+        "role": "tertiary",
+        "displayName": "Leaf Thread",
+        "canonical": "#2f7d3a",
+        "oklch": "oklch(52.5% 0.127 146)",
+        "tonalRamp": [
+          "#001100",
+          "#032e0b",
+          "#154f1f",
+          "#297334",
+          "#539459",
+          "#80b484",
+          "#aed5b0",
+          "#dcf7dd"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "script": {
+        "displayName": "Script",
+        "purpose": "Sirijunga (Limbu) greeting in dhaka red, image placeholders in cotton on dhaka, and the consonant grid on marigold; always glossed or hidden. 3.75rem mobile, 6rem desktop."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "One H1 per page. 3rem mobile, 4.5rem desktop."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings. 2.25rem mobile, 3.75rem desktop."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Story titles, archive item names, people names, tab labels."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Long reading, capped at 65ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Teller credit, reading time, timecodes. Sentence case."
+      }
+    },
+    "shadows": [
+      {
+        "name": "dialog-lift",
+        "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+        "purpose": "Story and share dialog panels only; everything else is flat."
+      }
+    ],
+    "focus": [
+      {
+        "name": "focus-ring",
+        "value": "outline: 3px solid #1e1a1d; outline-offset: 3px; outline-color #f2a516 inside .bg-loom and .bg-dhaka",
+        "purpose": "Global :focus-visible: ink on light grounds, marigold on loom and dhaka."
+      },
+      {
+        "name": "selection",
+        "value": "background #f2a516; color #151114",
+        "purpose": "Text selection."
+      }
+    ],
+    "motion": [
+      {
+        "name": "weave",
+        "value": "clip-path inset(0 100% 0 0) to inset(0) over 1.2s, steps(12, end), fill both",
+        "purpose": "Header bands weave in once on load."
+      },
+      {
+        "name": "thread-fill",
+        "value": "scaleY(progress) via GSAP ScrollTrigger, start top 60%, end bottom 60%",
+        "purpose": "Timeline spine fills dhaka red as the reader scrolls."
+      },
+      {
+        "name": "dialog-open",
+        "value": "overlay opacity 0 to 1 in 0.25s power1.out; panel opacity and scale 0.95 to 1 in 0.3s power2.out, 0.05s delay",
+        "purpose": "Modal entrance."
+      },
+      {
+        "name": "dialog-close",
+        "value": "panel and overlay to opacity 0, panel scale 0.95, 0.2s power1.in",
+        "purpose": "Modal exit."
+      },
+      {
+        "name": "state-transition",
+        "value": "colors 200ms",
+        "purpose": "Buttons and links."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animations and transitions forced to 0.01ms; GSAP paths render final state",
+        "purpose": "All motion is static under prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px",
+        "purpose": "Gutter grows 16px to 24px."
+      },
+      {
+        "name": "md",
+        "value": "768px",
+        "purpose": "The only layout breakpoint: twelve-column grid engages."
+      }
+    ],
+    "bandSizes": [
+      {
+        "name": "sm",
+        "cell": "3px",
+        "height": "27px"
+      },
+      {
+        "name": "md",
+        "cell": "4px",
+        "height": "36px"
+      },
+      {
+        "name": "lg",
+        "cell": "6px",
+        "height": "54px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Dhaka red block for the main action on any page.",
+      "html": "<button class=\"ds-btn-primary\">Read the stories <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 28px; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 1.125rem; line-height: 1.75rem; border-radius: 0; cursor: pointer; transition: background-color 200ms, color 200ms, border-color 200ms; background: #b51f2c; color: #f3efe8; border: none; } .ds-btn-primary:hover { background: #7d1420; } .ds-btn-primary:focus-visible { outline: 3px solid #1e1a1d; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button (dark ground)",
+      "kind": "button",
+      "refersTo": "button-ghost-dark",
+      "description": "Secondary action on dhaka red or loom grounds.",
+      "html": "<div class=\"ds-ground-dhaka\"><button class=\"ds-btn-ghost-dark\">Walk the timeline</button></div>",
+      "css": ".ds-ground-dhaka { background: #b51f2c; padding: 24px; } .ds-btn-ghost-dark { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 28px; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 1.125rem; line-height: 1.75rem; border-radius: 0; cursor: pointer; transition: background-color 200ms, color 200ms, border-color 200ms; background: transparent; color: #f3efe8; border: 2px solid rgb(243 239 232 / 0.7); } .ds-btn-ghost-dark:hover { background: #f3efe8; color: #151114; } .ds-btn-ghost-dark:focus-visible { outline: 3px solid #f2a516; outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button (light ground)",
+      "kind": "button",
+      "refersTo": "button-ghost-light",
+      "description": "Secondary action on cotton.",
+      "html": "<button class=\"ds-btn-ghost-light\">Copy address</button>",
+      "css": ".ds-btn-ghost-light { display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 28px; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-weight: 600; font-size: 1.125rem; line-height: 1.75rem; border-radius: 0; cursor: pointer; transition: background-color 200ms, color 200ms, border-color 200ms; background: transparent; color: #1e1a1d; border: 2px solid #1e1a1d; } .ds-btn-ghost-light:hover { background: #1e1a1d; color: #f3efe8; } .ds-btn-ghost-light:focus-visible { outline: 3px solid #1e1a1d; outline-offset: 3px; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Small utility action such as Download or Share.",
+      "html": "<button class=\"ds-btn-quiet\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/><path d=\"M12 15V3\"/></svg> Download</button>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: transparent; color: #1e1a1d; border: 2px solid rgb(30 26 29 / 0.2); border-radius: 0; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-weight: 600; cursor: pointer; transition: border-color 150ms; } .ds-btn-quiet:hover { border-color: #1e1a1d; } .ds-btn-quiet:focus-visible { outline: 3px solid #1e1a1d; outline-offset: 3px; }"
+    },
+    {
+      "name": "Navigation Bar",
+      "kind": "nav",
+      "refersTo": "nav-bar",
+      "description": "Sticky cotton bar with ink text and a 2px ink rule; active link carries a dhaka-red underline.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-mark\" href=\"#\">Kirati<span>Heart</span></a><div class=\"ds-nav-links\"><a href=\"#\" aria-current=\"page\">Home</a><a href=\"#\">Stories</a><a href=\"#\">Archive</a><a href=\"#\">Timeline</a></div></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; height: 64px; padding: 0 24px; background: #f3efe8; color: #1e1a1d; border-bottom: 2px solid #1e1a1d; } .ds-nav-mark { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 1.25rem; letter-spacing: -0.025em; color: #1e1a1d; text-decoration: none; } .ds-nav-mark span { color: #b51f2c; } .ds-nav-links { display: flex; align-items: stretch; height: 100%; } .ds-nav-links a { display: flex; align-items: center; padding: 0 20px; margin-bottom: -2px; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-weight: 600; color: #5a5257; text-decoration: none; border-bottom: 4px solid transparent; transition: color 150ms; } .ds-nav-links a:hover { color: #1e1a1d; } .ds-nav-links a[aria-current=page] { color: #1e1a1d; border-bottom-color: #b51f2c; } .ds-nav-links a:focus-visible { outline: 3px solid #1e1a1d; outline-offset: 3px; }"
+    },
+    {
+      "name": "Dhaka Band",
+      "kind": "custom",
+      "refersTo": null,
+      "description": "Pixel-woven divider in three patterns (diamond, peaks, lozenge) on a loom or cotton ground; header bands weave in once in twelve steps. Shown: diamond on loom.",
+      "html": "<div class=\"ds-band\" aria-hidden=\"true\"></div>",
+      "css": ".ds-band { width: 100%; height: 36px; background-image: url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%209%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20width%3D%2216%22%20height%3D%229%22%20fill%3D%22%23151114%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c2185b%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c2185b%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232f7d3a%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c2185b%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c2185b%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f3efe8%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f3efe8%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c2185b%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c2185b%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232f7d3a%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c2185b%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c2185b%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3C%2Fsvg%3E\"); background-size: 64px 36px; image-rendering: pixelated; animation: ds-weave 1.2s steps(12, end) both; } @keyframes ds-weave { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } } @media (prefers-reduced-motion: reduce) { .ds-band { animation: none; } }"
+    },
+    {
+      "name": "Page Header",
+      "kind": "custom",
+      "refersTo": "page-header",
+      "description": "Compact dhaka-red header for inner pages: peaks band, cotton display title and intro, marigold-capped photo.",
+      "html": "<header class=\"ds-header\"><div class=\"ds-header-band\" aria-hidden=\"true\"></div><div class=\"ds-header-body\"><h1>Stories</h1><p>Myths, legends and oral traditions, as our elders told them.</p></div></header>",
+      "css": ".ds-header { background: #b51f2c; color: #f3efe8; } .ds-header-band { height: 27px; background-image: url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%209%22%20shape-rendering%3D%22crispEdges%22%3E%3Crect%20width%3D%2216%22%20height%3D%229%22%20fill%3D%22%23151114%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%220%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%222%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c2185b%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c2185b%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%223%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c2185b%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f3efe8%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f3efe8%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c2185b%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%224%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c2185b%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f3efe8%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c2185b%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c2185b%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f3efe8%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c2185b%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%225%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c2185b%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f3efe8%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c2185b%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c2185b%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f3efe8%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23c2185b%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%226%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23f2a516%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232f7d3a%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232f7d3a%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232f7d3a%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232f7d3a%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232f7d3a%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232f7d3a%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232f7d3a%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232f7d3a%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232f7d3a%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232f7d3a%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232f7d3a%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232f7d3a%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232f7d3a%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232f7d3a%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232f7d3a%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%227%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%232f7d3a%22%2F%3E%3Crect%20x%3D%220%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%221%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%222%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%226%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%227%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%229%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2210%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2211%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2212%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2213%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%228%22%20width%3D%221%22%20height%3D%221%22%20fill%3D%22%23b51f2c%22%2F%3E%3C%2Fsvg%3E\"); background-size: 48px 27px; image-rendering: pixelated; } .ds-header-body { padding: 48px 24px; } .ds-header h1 { margin: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 800; font-size: 4.5rem; line-height: 0.95; letter-spacing: -0.025em; } .ds-header p { margin: 20px 0 0; max-width: 36rem; font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 1.25rem; color: rgb(243 239 232 / 0.85); }"
+    },
+    {
+      "name": "Ledger Row",
+      "kind": "card",
+      "refersTo": null,
+      "description": "A story as a ruled list row with image, title, excerpt and teller credit.",
+      "html": "<ol class=\"ds-ledger\"><li><button class=\"ds-ledger-row\"><span class=\"ds-ledger-img\" aria-hidden=\"true\">ᤛᤣᤘᤠᤖᤥ</span><span class=\"ds-ledger-text\"><span class=\"ds-ledger-title\">The first harvest</span><span class=\"ds-ledger-excerpt\">A two-line excerpt of the story sits here in faded ink.</span></span><span class=\"ds-ledger-meta\">Teller not recorded<br>4 min read</span></button></li></ol>",
+      "css": ".ds-ledger { list-style: none; margin: 0; padding: 0; border-top: 2px solid #1e1a1d; } .ds-ledger li { border-bottom: 2px solid rgb(30 26 29 / 0.15); } .ds-ledger-row { display: grid; grid-template-columns: 3fr 7fr 2fr; gap: 24px; align-items: center; width: 100%; padding: 32px 0; background: none; border: 0; text-align: left; color: #1e1a1d; font-family: 'Familjen Grotesk', system-ui, sans-serif; cursor: pointer; } .ds-ledger-img { aspect-ratio: 4 / 3; display: flex; align-items: center; justify-content: center; background: #b51f2c; color: #f3efe8; font-family: 'Noto Sans Limbu', sans-serif; font-size: 2rem; } .ds-ledger-title { display: block; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 1.875rem; } .ds-ledger-row:hover .ds-ledger-title { color: #b51f2c; } .ds-ledger-excerpt { display: block; margin-top: 8px; color: #5a5257; } .ds-ledger-meta { font-size: 0.875rem; color: #5a5257; text-align: right; } .ds-ledger-row:focus-visible { outline: 3px solid #1e1a1d; outline-offset: 3px; }"
+    },
+    {
+      "name": "Archive Tabs",
+      "kind": "chip",
+      "refersTo": "tab-active",
+      "description": "Tab bar on a 4px ink rule; active tab is a solid ink block.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">Recipes</button><button role=\"tab\" aria-selected=\"false\">Songs</button></div>",
+      "css": ".ds-tabs { display: flex; border-bottom: 4px solid #1e1a1d; } .ds-tabs button { padding: 16px 24px; background: transparent; border: 0; border-radius: 0; font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; font-size: 1.25rem; color: #5a5257; cursor: pointer; transition: color 150ms, background-color 150ms; } .ds-tabs button:hover { color: #1e1a1d; } .ds-tabs button[aria-selected=true] { background: #1e1a1d; color: #f3efe8; } .ds-tabs button:focus-visible { outline: 3px solid #1e1a1d; outline-offset: 3px; }"
+    },
+    {
+      "name": "Script Grid",
+      "kind": "custom",
+      "refersTo": "script-grid",
+      "description": "Marigold section on Home: Sirijunga consonants (U+1901 to U+191E) glossed with their Unicode names, ink on marigold with 2px ink rules. Shown: first six.",
+      "html": "<section class=\"ds-script\"><ul><li><span lang=\"lif\">ᤁ</span><span>ka</span></li><li><span lang=\"lif\">ᤂ</span><span>kha</span></li><li><span lang=\"lif\">ᤃ</span><span>ga</span></li><li><span lang=\"lif\">ᤄ</span><span>gha</span></li><li><span lang=\"lif\">ᤅ</span><span>nga</span></li><li><span lang=\"lif\">ᤆ</span><span>ca</span></li></ul></section>",
+      "css": ".ds-script { background: #f2a516; color: #1e1a1d; padding: 24px; } .ds-script ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); border-top: 2px solid #1e1a1d; border-left: 2px solid #1e1a1d; } .ds-script li { display: flex; flex-direction: column; align-items: center; padding: 12px 0; border-right: 2px solid #1e1a1d; border-bottom: 2px solid #1e1a1d; } .ds-script li span:first-child { font-family: 'Noto Sans Limbu', sans-serif; font-size: 2.25rem; line-height: 1.25; } .ds-script li span:last-child { font-family: 'Familjen Grotesk', system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Dhaka Weave",
+    "overview": "The site is built the way dhaka cloth is built: solid fields of dhaka red and unbleached cotton, divided and framed by woven bands, with loom black kept for the dark ground of the weave and the footer. Home opens on cotton, where the first thing a Kirati reader meets is their own greeting in Sirijunga script in dhaka red, glossed in English underneath, and the first viewport closes on a sash of three woven bands. Inner pages open on a dhaka-red header under a band of stepped peaks.\n\nDensity is generous but not airy. Content is laid on a twelve-column grid inside a 1280px container, sections stack as full-width colour blocks rather than floating cards, and lists read as ruled ledger rows separated by 2px thread lines. Corners are square everywhere. Original photography is shown full colour and large, set inside woven borders or sitting on a thick dhaka-red or marigold rule, never tinted or overlaid.\n\nMotion is a single gesture with a stepped, loom-like cadence: woven bands weave in left to right in twelve hard steps, once, on page load; on the Timeline a red thread fills down the spine as you scroll. Modals fade and scale gently. With reduced motion everything is static and fully drawn.",
+    "keyCharacteristics": [
+      "Whole regions owned by dhaka red or cotton, with one marigold section on Home; loom black kept to the footer and band grounds.",
+      "A pixel-woven dhaka band (authored SVG tile in three patterns: diamond, peaks, lozenge) heads every coloured region.",
+      "Square corners and 2px thread rules; no radius anywhere.",
+      "Grotesque type throughout: heavy, tight Bricolage display over Familjen text, with Noto Sans Limbu for script.",
+      "Full-colour photography framed by weave or a dhaka-red or marigold edge rule.",
+      "One loom-like motion: stepped weave-in, plus the Timeline thread fill."
+    ],
+    "rules": [
+      {
+        "name": "The Two Grounds Rule",
+        "body": "Dhaka red and cotton own whole full-width regions, and marigold may own one section on Home; red is never a small chip or card background floating on cotton. Loom black is not a page ground: it stays in the footer, the band and frame tiles, the audio player and the modal scrim.",
+        "section": "colors"
+      },
+      {
+        "name": "The Thread Rule",
+        "body": "Magenta and leaf appear only inside the woven band. Marigold may leave the band as a whole ground under ink (the script section), as an 8px rule or underline on dhaka, as a mark on loom, or as a small diamond marker; it is never text on cotton.",
+        "section": "colors"
+      },
+      {
+        "name": "The Balanced Heading Rule",
+        "body": "H1 to H3 use the display face with `text-wrap: balance`; paragraphs use `text-wrap: pretty`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Glossed Script Rule",
+        "body": "Sirijunga is never shown alone as decoration on a content surface: it carries a language tag and an adjacent gloss, or it is hidden from assistive tech as a placeholder.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Cloth Rule",
+        "body": "Cards, rows, buttons and images carry no shadow. Separation is a rule line or a change of ground.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do head every dhaka and loom region with a dhaka band (peaks on dhaka, diamond on loom), and weave it in only once on load.",
+      "Do give dhaka red and cotton whole full-width sections; keep loom black for the footer, band grounds and scrims.",
+      "Do keep every corner square and divide with 2px rules.",
+      "Do show original photography in full colour, framed by the weave tile or an 8px dhaka-red or marigold edge rule.",
+      "Do credit the teller on every story surface, or say \"Teller not recorded\".",
+      "Do pair any Sirijunga text with `lang=\"lif\"` and a romanised gloss.",
+      "Do honour reduced motion: bands, dialogs and the Timeline thread render complete and still."
+    ],
+    "donts": [
+      "Don't use magenta or leaf outside the woven band.",
+      "Don't set marigold as text on cotton.",
+      "Don't add border radius, card shadows or floating cards; the only shadow is the dialog lift.",
+      "Don't open a page on an edge-to-edge photograph with a centred serif headline above a grid of cards; that generic heritage layout is what this world replaces.",
+      "Don't use Mundhum or ritual material as pattern or decoration; the only ornament is dhaka textile geometry.",
+      "Don't tint, duotone or overlay text on the photographs."
+    ]
+  }
+}

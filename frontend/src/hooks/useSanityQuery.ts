@@ -8,6 +8,9 @@ interface SanityQueryState<T> {
   retry: () => void;
 }
 
+// A hung request would otherwise leave skeletons up forever.
+export const FETCH_TIMEOUT_MS = 10_000;
+
 export function useSanityQuery<T>(query: string): SanityQueryState<T> {
   const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState(true);
@@ -16,11 +19,17 @@ export function useSanityQuery<T>(query: string): SanityQueryState<T> {
 
   useEffect(() => {
     let cancelled = false;
+    let timedOut = false;
+    const controller = new AbortController();
+    const timer = setTimeout(() => {
+      timedOut = true;
+      controller.abort();
+    }, FETCH_TIMEOUT_MS);
     setLoading(true);
     setError(null);
 
     sanityClient
-      .fetch<T>(query)
+      .fetch<T>(query, {}, { signal: controller.signal })
       .then((result) => {
         if (cancelled) return;
         setData(result);
@@ -28,12 +37,21 @@ export function useSanityQuery<T>(query: string): SanityQueryState<T> {
       })
       .catch((err) => {
         if (cancelled) return;
-        setError(err instanceof Error ? err : new Error(String(err)));
+        setError(
+          timedOut
+            ? new Error('Request timed out')
+            : err instanceof Error
+              ? err
+              : new Error(String(err))
+        );
         setLoading(false);
-      });
+      })
+      .finally(() => clearTimeout(timer));
 
     return () => {
       cancelled = true;
+      clearTimeout(timer);
+      controller.abort();
     };
   }, [query, attempt]);
 
