@@ -171,12 +171,12 @@ The palette is drawn from Kirati material, not invented. Saffron (golden yellow)
 
 **Display Font:** Bricolage Grotesque (with system-ui, sans-serif)
 **Body Font:** Familjen Grotesk (with system-ui, sans-serif)
-**Script Fonts:** Noto Sans Limbu for Sirijunga (`font-limbu`) and Noto Sans Sunuwar for Jenticha (`font-sunuwar`), each with sans-serif. Kirat Rai has no font yet and is described in text only.
+**Script Fonts:** Noto Sans Limbu for Sirijunga (`font-limbu`), Noto Sans Sunuwar for Jenticha (`font-sunuwar`) and SIL's Kanchenjunga 2.001 for Kirat Rai (`font-kiratrai`), each with sans-serif. Kanchenjunga is self-hosted unmodified (OFL 1.1 with Reserved Font Name, licence at `/fonts/Kanchenjunga-OFL.txt`) and limited by `unicode-range` to U+16D40–16D7F so its Latin never shows. Coverage checked against Unicode 16: Limbu 68/68, Sunuwar 44/44, Kirat Rai 58/58. Yakkha has no script of its own in Unicode.
 
 **Character:** A heavy, slightly wonky grotesque for headings set tight and close, against a plainer grotesque that reads cleanly at length on a phone. All four faces are self-hosted as woff2 subsets with `font-display: swap`; the Limbu and Sunuwar faces are subset to their own Unicode blocks.
 
 ### Hierarchy
-- **Script** (400, 3.75rem mobile to 6rem desktop, line-height 1): the Sirijunga greeting in dhaka red on the marigold hero (3.2:1, legible only at this display size); in cotton on dhaka it fills the placeholder block when a story has no image; at 2.25rem it sets the Sirijunga and Jenticha letter cells in dhaka red on cotton. Always tagged with its language (`lif` for Limbu, `suz` for Sunuwar) and followed by a romanised gloss or Unicode name.
+- **Script** (400, 3.75rem mobile to 6rem desktop, line-height 1): the Sirijunga greeting in dhaka red on the marigold hero (3.2:1, legible only at this display size); in cotton on dhaka it fills the placeholder block when a story has no image; at 2.25rem it sets the Sirijunga and Jenticha letter cells in dhaka red on cotton. Always tagged with its language (`lif` for Limbu, `suz` for Sunuwar, `bap-Krai` for Kirat Rai) and followed by a romanised gloss or Unicode name.
 - **Display** (800, 3rem mobile to 4.5rem desktop, line-height 0.95, tracking -0.025em): one H1 per page, in the Home first viewport, page headers and 404.
 - **Headline** (800, 2.25rem to 3.75rem, line-height 1, tracking -0.025em): section headings ("Newest stories", "Written in our own letters", "The Archive", "Send your family's story"); 1.875 to 2.25rem for era and list headings.
 - **Title** (700, 1.875rem): story row titles, archive item names (up to 2.25rem at 800), people names at 2.25 to 3rem, tab labels at 1.25rem.
@@ -194,7 +194,7 @@ Text sits on a 1280px container (`max-w-7xl`) with a 16px gutter on phones and 2
 
 Photographs and cloth do not stay on the grid. A bleed utility (`bleed-l`, `bleed-r`) pulls an element out to one page edge by the gutter plus the space outside the container (16px on phones; from 640px, the larger of 24px and half the viewport beyond 1280px, plus 24px). The Home cloth panel and the page-header photograph bleed right, the featured story image bleeds left, and the Timeline era plates bleed right. Archive rows alternate their image side (left, then right) but stay inside the grid.
 
-Home stacks seven grounds in order: the marigold first viewport (greeting, H1 and buttons on the left, the cloth panel bleeding right); the dhaka-red One Circle; the washed-cotton script panels; newest stories on cotton (a featured story, then the shelf); two doors as a full-width 2-column link pair (the Archive on washed cotton, the Timeline on dhaka red) under a lozenge band; the contribute section; and the loom footer.
+Home stacks its grounds in order: the marigold first viewport (greeting picker, H1 and buttons on the left, the cloth panel bleeding right); the cotton Season Thread; the dhaka-red One Circle with its sili; What We Wear on cotton; the washed-cotton loom; newest stories on cotton (a featured story, then the shelf); the washed-cotton script panels; two doors as a full-width 2-column link pair (the Archive on washed cotton, the Timeline on dhaka red) under a lozenge band; the contribute section; and the loom footer.
 
 Sections are full-bleed colour blocks stacked vertically with vertical padding of 48px (strips), 64px (page bodies), or 64 to 96px (Home sections). Inner pages use a compact dhaka header whose photograph is a 224px strip on phones and up to min(28rem, 60vh) tall on desktop, so content starts within the first screen.
 
@@ -255,10 +255,33 @@ The dhaka-red section after the Home first viewport, drawn after the Sakela danc
 **The One Circle Rule.** The circle photographs are never paired with a people: they sit on the diagonals, the names on the compass points, and no alt text names a people. Four peoples, one ring; no photograph stands for any one of them.
 
 ### Script Panels
-The washed-cotton "Written in our own letters" section on Home: one tab per Kirati script, each tab carrying the script name and the people who write it. Sirijunga (Limbu, Yakthung) and Jenticha (Sunuwar, Koĩch) show their letters in ruled cells, 5 columns on phones, 8 from 640px and 15 from 1024px, on 2px ink rules; each cotton cell holds the glyph in dhaka red, tagged with its language, over its Unicode name in semibold faded ink. Kirat Rai is text only until a free font draws it; Yakkha is an invitation to send writing by email. Letters come from `sirijungaLetters` and `jentichaLetters` in `frontend/src/data/index.ts`.
+The washed-cotton "Written in our own letters" section on Home: one tab per Kirati script, each tab carrying the script name and the people who write it. Sirijunga (Limbu, Yakthung) and Jenticha (Sunuwar, Koĩch) show their letters in ruled cells, 5 columns on phones, 8 from 640px and 15 from 1024px, on 2px ink rules; each cotton cell holds the glyph in dhaka red, tagged with its language, over its Unicode name in semibold faded ink. Kirat Rai (Rai, Khambu) shows its 32 letters, A to HA, in Kanchenjunga; Yakkha is an invitation to send writing by email. Letters come from `sirijungaLetters` and `jentichaLetters` in `frontend/src/data/index.ts`.
 
 ### Two Doors
 The pair of links near the end of Home, under a lozenge band: two full-height halves on desktop (stacked on phones), each a 2:1 photograph over a headline, a line of intro and an underlined "Open the archive" or "Walk the timeline". The Archive door is washed cotton and its title turns dhaka red on hover; the Timeline door is dhaka red with cotton text and a marigold underline.
+
+### Patuka Sash (signature)
+The site wears a sash: an 18px woven strip under the nav, on a washed-cotton track over a 2px ink rule, that weaves itself across in whole-repeat steps as the reader scrolls. It wears the house diamond until the reader weaves their own on the Home loom and ties it on; that choice is kept in localStorage (`kh-sash`) and worn on every page. Hidden from assistive tech.
+
+### Greeting Picker
+The Home greeting is chosen by people: a radio group of underlined text tabs after a small "Greet as" (Rai, Limbu, Yakkha, Sunuwar; the chosen tongue carries a 3px dhaka-red underline, the rest ink at 80%) swaps the display greeting with a weave-in. Only greetings we can source are shown (Sewaro in Sirijunga for Limbu, in Devanagari for Rai); Yakkha and Sunuwar show "Your word here" as an emailed invitation, never a guess.
+
+### Season Thread
+A cotton strip under the hero: the headline counts down to the next full-moon dance (Ubhauli, Baisakh purnima; Udhauli, Mangsir purnima) or says it is being danced during its fifteen days. The year is cloth on the loom: a peaks band is woven from the last dance to today, with bare warp (1px ink lines at 22%) ahead and a 20px marigold diamond at today; under each end, what each people keeps then. Dates come from a hand-kept table in `seasons` (to 2028).
+
+### Sili and Many Names
+Inside One Circle: four sili buttons (sowing, harvest, daily work, birds and animals; lucide icons on a cotton-ruled grid) each turn the photographs a quarter round the ring, counter-rotated to stay upright, and rewrite the ring's line. Beside them, Sakela by its village names.
+
+### What We Wear (Home door)
+On Home, a cotton section under a lozenge band: the headline, a line, a primary "See each people's dress" button, and a ruled row of eight pieces, one per people and wearer (3 columns on phones, 4 from 640px, 8 from 1024px). Each cell links straight to that piece on the dress page and turns marigold on hover.
+
+### Dress Page (/dress)
+Inner page with the standard dhaka header (photograph of a man and woman in festival dress). Under it, the people tabs (Rai, Limbu, Yakkha, Sunuwar with their own names; the archive tab style, four columns on phones) share a 4px ink rule with a Women / Men switch (2px ink outline, the chosen half dhaka red). The flat-lay grid (3 columns, 4 from 1024px) sits in 7 columns; the picked piece shows large on washed cotton in the 5-column detail, sticky on desktop, with its name, other names, gloss and a "Tell us" mail link. People, wearer and piece live in the URL (`?people=&dress=&piece=`) so a family can send a link to their own dress. Pieces from a single weak source carry `unconfirmed`: a red-ruled band above the grid asks that people to check them, and the detail says "Not yet confirmed by a … family". A people and wearer with no pieces shows an invitation to name them instead. Then "The cloth itself" on washed cotton, its loom photograph bleeding left, and the contribute section.
+
+All pieces are authored SVGs in `frontend/src/components/DressPiece.tsx`, cut from the dhaka tiles and a few cloth patterns (allo hatch, black with white dots, stripes). Ritual dress is never drawn: no Nakchhong headdress, no drums, and the sayabung is drawn wound flat, without the hanging tail that only Mangpa, Mangma, Nakchhong and Mundhum scholars wear. Data, with sources noted in research, is `garments` in `frontend/src/data/index.ts`.
+
+### Weave Your Own (loom)
+A 16 by 9 loom on washed cotton under a diamond band on cotton, set left (7 columns) with its controls right (5), the same grid the bands are drawn on: thread swatches are the one place orange and leaf leave the band, because they are threads on a loom. Drag or use arrow keys and Space to weave; mirroring four ways is on by default; presets load the house bands. "Wear it as my sash" ties the weave on as the Patuka Sash; "Download" saves an eight-repeat SVG strip. The finished cloth runs off the right edge below.
 
 ### Archive Rows
 Archive entries are ruled rows (2px ink at 15%) with a 4:3 image on a 4px dhaka-red rule in five columns and the text in seven; the image switches sides on every other row.

@@ -43,6 +43,15 @@
   unicode-range: U+11BC0-11BFF;
 }
 
+/* Kanchenjunga 2.001 by SIL (OFL 1.1, see /fonts/Kanchenjunga-OFL.txt), unmodified; Kirat Rai block only. */
+@font-face {
+  font-family: 'Kanchenjunga';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/kanchenjunga-regular.woff2') format('woff2');
+  unicode-range: U+16D40-16D7F;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -78,6 +87,11 @@
   ::selection {
     background: #f2a516;
     color: #151114;
+  }
+
+  /* Hash links land below the sticky nav and its sash. */
+  [id] {
+    scroll-margin-top: 6rem;
   }
 
   html {

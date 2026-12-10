@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { sirijungaLetters, jentichaLetters } from '../data';
+import { sirijungaLetters, jentichaLetters, kiratRaiLetters } from '../data';
 import { DhakaBand } from './DhakaBand';
 
 type Script = {
@@ -35,8 +35,10 @@ const SCRIPTS: Script[] = [
     key: 'kirat-rai',
     label: 'Kirat Rai',
     people: 'Rai · Khambu',
-    about:
-      'Rai has its own Kirat Rai script, part of Unicode since 2024. Its letters will appear here once a free font that draws them is available.',
+    about: 'Rai has its own script, Kirat Rai, written above all for Bantawa and part of Unicode since 2024. The letters here are drawn in SIL’s Kanchenjunga font.',
+    letters: kiratRaiLetters,
+    lang: 'bap-Krai',
+    font: 'font-kiratrai',
   },
   {
     key: 'yakkha',

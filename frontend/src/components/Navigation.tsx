@@ -1,10 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Mountain, Menu, X } from 'lucide-react';
+import { PatukaSash } from './PatukaSash';
 
 const navItems = [
   { path: '/', label: 'Home' },
   { path: '/stories', label: 'Stories' },
+  { path: '/dress', label: 'Dress' },
   { path: '/archive', label: 'Archive' },
   { path: '/timeline', label: 'Timeline' },
 ];
@@ -27,7 +29,7 @@ export const Navigation: React.FC = () => {
   }, [isMobileMenuOpen]);
 
   return (
-    <nav className="sticky top-0 z-50 bg-cotton text-ink border-b-2 border-ink">
+    <nav className="sticky top-0 z-50 bg-cotton text-ink">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 font-display font-extrabold text-xl tracking-tight">
           <Mountain className="w-6 h-6 text-dhaka" aria-hidden="true" />
@@ -44,7 +46,7 @@ export const Navigation: React.FC = () => {
                 key={item.path}
                 to={item.path}
                 aria-current={active ? 'page' : undefined}
-                className={`flex items-center px-5 font-semibold border-b-4 -mb-0.5 transition-colors ${
+                className={`flex items-center px-5 font-semibold border-b-4 transition-colors ${
                   active ? 'border-dhaka text-ink' : 'border-transparent text-ink-muted hover:text-ink'
                 }`}
               >
@@ -64,6 +66,7 @@ export const Navigation: React.FC = () => {
           {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
+      <PatukaSash />
 
       <div
         id="mobile-menu"

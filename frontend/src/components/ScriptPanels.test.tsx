@@ -12,10 +12,11 @@ describe('ScriptPanels', () => {
     expect(screen.getByText('devi')).toBeInTheDocument();
   });
 
-  it('shows no letters for Kirat Rai until a font can draw them', () => {
+  it('shows the Kirat Rai letters, tagged with their language and script', () => {
     render(<ScriptPanels />);
     fireEvent.click(screen.getByRole('tab', { name: /Kirat Rai/ }));
-    expect(screen.getByText(/once a free font that draws them is available/)).toBeInTheDocument();
-    expect(screen.queryByRole('listitem')).not.toBeInTheDocument();
+    expect(screen.getAllByRole('listitem')).toHaveLength(32);
+    expect(screen.getByText(String.fromCodePoint(0x16d44))).toHaveAttribute('lang', 'bap-Krai');
+    expect(screen.getByText('nya')).toBeInTheDocument();
   });
 });

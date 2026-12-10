@@ -21,8 +21,14 @@ export default {
         sans: ['"Familjen Grotesk"', 'system-ui', 'sans-serif'],
         limbu: ['"Noto Sans Limbu"', 'sans-serif'],
         sunuwar: ['"Noto Sans Sunuwar"', 'sans-serif'],
+        kiratrai: ['Kanchenjunga', 'sans-serif'],
       },
       keyframes: {
+        // A piece picked up off the bed: rises and settles.
+        lift: {
+          from: { transform: 'translateY(12px) rotate(2deg)', opacity: '0.3' },
+          to: { transform: 'translateY(0) rotate(-3deg)', opacity: '1' },
+        },
         weave: {
           from: { clipPath: 'inset(0 100% 0 0)' },
           to: { clipPath: 'inset(0 0 0 0)' },
@@ -30,6 +36,7 @@ export default {
       },
       animation: {
         weave: 'weave 1.2s steps(12, end) both',
+        lift: 'lift 500ms cubic-bezier(0.16, 1, 0.3, 1) both',
       },
     },
   },

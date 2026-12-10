@@ -23,6 +23,7 @@ export const Footer: React.FC = () => (
         <h2 className="font-display font-bold text-marigold">Explore</h2>
         <ul className="mt-4 space-y-3">
           <li><Link to="/stories" className="hover:text-marigold">Stories</Link></li>
+          <li><Link to="/dress" className="hover:text-marigold">What we wear</Link></li>
           <li><Link to="/archive" className="hover:text-marigold">Archive</Link></li>
           <li><Link to="/timeline" className="hover:text-marigold">Timeline</Link></li>
         </ul>

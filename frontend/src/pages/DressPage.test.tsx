@@ -1,0 +1,37 @@
+import { render, screen, fireEvent } from '@testing-library/react';
+import { MemoryRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { describe, it, expect } from 'vitest';
+import { DressPage } from './DressPage';
+
+const Where = () => <output data-testid="where">{useLocation().search}</output>;
+const at = (url: string) =>
+  render(
+    <MemoryRouter initialEntries={[url]}>
+      <Routes>
+        <Route path="/dress" element={<><DressPage /><Where /></>} />
+      </Routes>
+    </MemoryRouter>
+  );
+
+describe('DressPage', () => {
+  it('opens on the people and dress named in the link', () => {
+    at('/dress?people=sunuwar&dress=men&piece=jalirumal');
+    expect(screen.getByRole('tab', { name: /Sunuwar/ })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByRole('radio', { name: 'Men' })).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByRole('button', { name: /Jalirumal/ })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('switches people and wearer through the URL', () => {
+    at('/dress');
+    expect(screen.getByRole('button', { name: /Tangfey/ })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('radio', { name: 'Men' }));
+    expect(screen.getByTestId('where')).toHaveTextContent('people=rai&dress=men');
+    expect(screen.getByRole('button', { name: /Sayabung/ })).toBeInTheDocument();
+  });
+
+  it('asks families to confirm what comes from a single source', () => {
+    at('/dress?people=yakkha&dress=women');
+    expect(screen.getByRole('link', { name: /Help us check/ })).toBeInTheDocument();
+    expect(screen.getByText('Not yet confirmed by a Yakkha family')).toBeInTheDocument();
+  });
+});

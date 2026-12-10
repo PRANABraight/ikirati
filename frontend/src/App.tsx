@@ -8,6 +8,7 @@ const HomePage = lazy(() => import('./pages/HomePage').then((m) => ({ default: m
 const StoriesPage = lazy(() => import('./pages/StoriesPage').then((m) => ({ default: m.StoriesPage })));
 const ArchivePage = lazy(() => import('./pages/ArchivePage').then((m) => ({ default: m.ArchivePage })));
 const TimelinePage = lazy(() => import('./pages/TimelinePage').then((m) => ({ default: m.TimelinePage })));
+const DressPage = lazy(() => import('./pages/DressPage').then((m) => ({ default: m.DressPage })));
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage })));
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
               <Route path="stories" element={<StoriesPage />} />
               <Route path="archive" element={<ArchivePage />} />
               <Route path="timeline" element={<TimelinePage />} />
+              <Route path="dress" element={<DressPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Route>
           </Routes>

@@ -9,8 +9,12 @@ import weddingImage from '../assets/wedding.webp';
 import topiImage from '../assets/man2.webp';
 import headdressImage from '../assets/man3.webp';
 import { DhakaBand } from '../components/DhakaBand';
+import { GreetingPicker } from '../components/GreetingPicker';
 import { ClothPanel } from '../components/ClothPanel';
 import { PeoplesCircle } from '../components/PeoplesCircle';
+import { SeasonThread } from '../components/SeasonThread';
+import { WhatWeWear } from '../components/WhatWeWear';
+import { WeaveLoom } from '../components/WeaveLoom';
 import { ScriptPanels } from '../components/ScriptPanels';
 import { FeaturedStory } from '../components/FeaturedStory';
 import { ContributeSection } from '../components/ContributeSection';
@@ -49,10 +53,7 @@ export const HomePage: React.FC = () => {
         <DhakaBand size="md" weave />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 md:gap-10">
           <div className="md:col-span-7 py-10 md:py-16 flex flex-col justify-center">
-            <p lang="lif" className="font-limbu text-dhaka text-7xl md:text-9xl leading-none">ᤛᤣᤘᤠᤖᤥ</p>
-            <p className="mt-3">
-              <span className="font-semibold">Sewaro</span>, the Kirati greeting
-            </p>
+            <GreetingPicker />
             <h1 className="mt-6 text-5xl md:text-7xl font-extrabold tracking-tight leading-[0.95]">
               Our stories, woven back together.
             </h1>
@@ -76,9 +77,13 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      <SeasonThread />
+
       <PeoplesCircle photos={CIRCLE_PHOTOS} />
 
-      <ScriptPanels />
+      <WhatWeWear />
+
+      <WeaveLoom />
 
       {/* Newest stories as a spread. */}
       <DhakaBand size="sm" pattern="lozenge" />
@@ -101,6 +106,8 @@ export const HomePage: React.FC = () => {
           </div>
         )}
       </section>
+
+      <ScriptPanels />
 
       {/* Two doors: the archive and the timeline, side by side. */}
       <section className="grid md:grid-cols-2">
