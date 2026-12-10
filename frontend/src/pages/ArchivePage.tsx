@@ -137,16 +137,16 @@ export const ArchivePage: React.FC = () => {
           )}
 
           <ul>
-            {list.map((item) => {
+            {list.map((item, idx) => {
               const open = expanded.has(item.name);
               const meta = activeTab === 'recipes' ? [item.difficulty, item.time] : [item.type, item.duration];
               const ytId = item.link ? getYouTubeId(item.link) : null;
               return (
-                <li key={item.name} className="border-b-2 border-ink/15 py-10 grid md:grid-cols-12 gap-6">
+                <li key={item.name} className="border-b-2 border-ink/15 py-12 grid md:grid-cols-12 gap-6 md:gap-10 items-start">
                   {item.image && (
-                    <img src={item.image} alt="" loading="lazy" decoding="async" className="md:col-span-3 w-full aspect-[4/3] object-cover" />
+                    <img src={item.image} alt="" loading="lazy" decoding="async" className={`md:col-span-5 w-full aspect-[4/3] object-cover border-b-4 border-dhaka ${idx % 2 ? 'md:order-2' : ''}`} />
                   )}
-                  <div className={item.image ? 'md:col-span-9' : 'md:col-span-12'}>
+                  <div className={item.image ? 'md:col-span-7' : 'md:col-span-12'}>
                     <div className="flex flex-col md:flex-row items-start justify-between gap-4">
                       <div className="md:flex-1 min-w-0">
                         <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">{item.name}</h2>

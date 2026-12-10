@@ -55,3 +55,28 @@ export const timeline = [
     description: "A new generation of Kirati youth, both in Nepal and the diaspora, spearheaded cultural revival movements. They established digital archives, cultural schools, and advocacy groups to promote Kirati identity and seek political rights within Nepal’s federal system."
   }
 ];
+
+// The four peoples, each with the name they call themselves.
+export const peoples = [
+  { name: 'Rai', own: 'Khambu' },
+  { name: 'Limbu', own: 'Yakthung' },
+  { name: 'Yakkha', own: 'Yakkha' },
+  { name: 'Sunuwar', own: 'Koĩch' },
+];
+
+// Letters are listed with their Unicode names, not invented readings.
+// Sirijunga (Limbu) consonants, U+1901 to U+191E.
+export const sirijungaLetters: [string, string][] = [
+  ['ᤁ', 'ka'], ['ᤂ', 'kha'], ['ᤃ', 'ga'], ['ᤄ', 'gha'], ['ᤅ', 'nga'], ['ᤆ', 'ca'],
+  ['ᤇ', 'cha'], ['ᤈ', 'ja'], ['ᤉ', 'jha'], ['ᤊ', 'yan'], ['ᤋ', 'ta'], ['ᤌ', 'tha'],
+  ['ᤍ', 'da'], ['ᤎ', 'dha'], ['ᤏ', 'na'], ['ᤐ', 'pa'], ['ᤑ', 'pha'], ['ᤒ', 'ba'],
+  ['ᤓ', 'bha'], ['ᤔ', 'ma'], ['ᤕ', 'ya'], ['ᤖ', 'ra'], ['ᤗ', 'la'], ['ᤘ', 'wa'],
+  ['ᤙ', 'sha'], ['ᤚ', 'ssa'], ['ᤛ', 'sa'], ['ᤜ', 'ha'], ['ᤝ', 'gyan'], ['ᤞ', 'tra'],
+];
+
+// Jenticha (Sunuwar) letters, U+11BC0 to U+11BE0 (Unicode 16).
+export const jentichaLetters: [string, string][] = [
+  'devi', 'tasla', 'eko', 'imar', 'reu', 'utthi', 'kik', 'ma', 'appho', 'pip', 'gil',
+  'hamso', 'carmi', 'nah', 'bur', 'jyah', 'loacha', 'otthi', 'shyele', 'varca', 'yat',
+  'ava', 'aal', 'donga', 'thari', 'phar', 'ngar', 'kha', 'shyer', 'chelap', 'tentu', 'thele', 'kloko',
+].map((name, i) => [String.fromCodePoint(0x11bc0 + i), name]);

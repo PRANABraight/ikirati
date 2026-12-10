@@ -34,6 +34,15 @@
   unicode-range: U+0964-0965, U+1900-194F, U+200C-200D, U+25CC;
 }
 
+/* Noto Sans Sunuwar, Sunuwar subset (Fontsource 5.3.1). */
+@font-face {
+  font-family: 'Noto Sans Sunuwar';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/noto-sans-sunuwar-sunuwar.woff2') format('woff2');
+  unicode-range: U+11BC0-11BFF;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
@@ -41,6 +50,8 @@
 @layer base {
   body {
     @apply bg-cotton text-ink font-sans antialiased;
+    /* 100vw bleeds include the scrollbar; clip, never scroll sideways. */
+    overflow-x: clip;
   }
 
   h1,
@@ -76,6 +87,25 @@
 }
 
 @layer components {
+  /* Selvedge rule: photos and cloth run off one page edge, like cloth off a loom.
+     Pulls an element out of the max-w-7xl container to the viewport edge. */
+  .bleed-l,
+  .bleed-r {
+    --bleed: 1rem;
+  }
+  @media (min-width: 640px) {
+    .bleed-l,
+    .bleed-r {
+      --bleed: max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem));
+    }
+  }
+  .bleed-l {
+    margin-left: calc(-1 * var(--bleed));
+  }
+  .bleed-r {
+    margin-right: calc(-1 * var(--bleed));
+  }
+
   .btn {
     @apply inline-flex items-center justify-center gap-3 px-7 py-4 font-semibold text-lg transition-colors duration-200;
   }

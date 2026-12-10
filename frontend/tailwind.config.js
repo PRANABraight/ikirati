@@ -13,13 +13,14 @@ export default {
         cotton: { DEFAULT: '#f3efe8', deep: '#e6dfd4' },
         ink: { DEFAULT: '#1e1a1d', muted: '#5a5257' },
         marigold: '#f2a516',
-        magenta: '#c2185b',
+        orange: '#e0601b',
         leaf: '#2f7d3a',
       },
       fontFamily: {
         display: ['"Bricolage Grotesque"', 'system-ui', 'sans-serif'],
         sans: ['"Familjen Grotesk"', 'system-ui', 'sans-serif'],
         limbu: ['"Noto Sans Limbu"', 'sans-serif'],
+        sunuwar: ['"Noto Sans Sunuwar"', 'sans-serif'],
       },
       keyframes: {
         weave: {

@@ -5,7 +5,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
 import { timeline } from '../data';
 import coupleImage from '../assets/couple.webp';
+import lakeImage from '../assets/mountain.webp';
+import shawlImage from '../assets/man.webp';
+import weddingImage from '../assets/wedding.webp';
 import { PageHeader } from '../components/PageHeader';
+import { DhakaBand } from '../components/DhakaBand';
 import { ContributeSection } from '../components/ContributeSection';
 import { usePageMeta } from '../hooks/usePageMeta';
 
@@ -16,9 +20,9 @@ const ICONS: Record<string, React.ElementType> = {
 };
 
 const ERAS = [
-  { label: 'Ancient times', from: 0, to: 2 },
-  { label: 'Clans and script', from: 2, to: 4 },
-  { label: 'The modern era', from: 4, to: timeline.length },
+  { label: 'The first hills', from: 0, to: 2, pattern: 'peaks' as const, image: lakeImage, alt: 'A yak beside a glacial lake below snow peaks' },
+  { label: 'Clans and script', from: 2, to: 4, pattern: 'diamond' as const, image: shawlImage, alt: 'A Kirati man in a tasselled headdress and woven shawl' },
+  { label: 'The modern era', from: 4, to: timeline.length, pattern: 'lozenge' as const, image: weddingImage, alt: 'A Kirati bride and groom in traditional dress' },
 ];
 
 const CHRONICLES = [
@@ -59,6 +63,7 @@ export const TimelinePage: React.FC = () => {
         title="Our timeline"
         intro="From the first settlements in the eastern hills to the revival happening now."
         image={coupleImage}
+        imagePosition="object-[center_45%]"
         imageAlt="A Kirati couple in traditional dress"
       />
 
@@ -81,7 +86,11 @@ export const TimelinePage: React.FC = () => {
         </div>
 
         {ERAS.map((era) => (
-          <section key={era.label} aria-labelledby={`era-${era.from}`} className="mb-12 last:mb-0">
+          <section key={era.label} aria-labelledby={`era-${era.from}`} className="mb-16 last:mb-0">
+            <figure className="relative ml-8 md:ml-[calc(25%+2.5rem)] bleed-r mb-8">
+              <DhakaBand size="sm" pattern={era.pattern} />
+              <img src={era.image} alt={era.alt} loading="lazy" decoding="async" className="w-full h-56 md:h-80 object-cover" />
+            </figure>
             <h2
               id={`era-${era.from}`}
               className="relative ml-8 md:ml-[calc(25%+2.5rem)] border-b-2 border-ink pb-3 font-display font-extrabold tracking-tight text-3xl md:text-4xl"
