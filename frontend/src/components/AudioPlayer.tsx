@@ -69,25 +69,25 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({ src, title, className 
   };
 
   return (
-    <div className={`bg-white rounded-lg p-4 shadow-md ${className}`}>
+    <div className={`bg-loom text-cotton p-4 ${className}`}>
       <audio ref={audioRef} src={src} preload="metadata" />
       
       <div className="flex items-center gap-3 mb-3">
         <button
           onClick={togglePlay}
           aria-label={isPlaying ? `Pause ${title}` : `Play ${title}`}
-          className="p-2 bg-green-100 hover:bg-green-200 rounded-full transition-colors"
+          className="p-3 bg-dhaka hover:bg-dhaka-deep transition-colors"
         >
           {isPlaying ? (
-            <Pause className="w-5 h-5 text-green-700" />
+            <Pause className="w-5 h-5" />
           ) : (
-            <Play className="w-5 h-5 text-green-700" />
+            <Play className="w-5 h-5" />
           )}
         </button>
         
         <div className="flex-1">
-          <h4 className="font-semibold text-green-900 text-sm">{title}</h4>
-          <div className="flex items-center gap-2 text-xs text-green-600">
+          <h4 className="font-semibold text-sm">{title}</h4>
+          <div className="flex items-center gap-2 text-sm text-loom-muted tabular-nums">
             <span>{formatTime(currentTime)}</span>
             <span>/</span>
             <span>{formatTime(duration)}</span>
@@ -97,12 +97,12 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({ src, title, className 
         <button
           onClick={toggleMute}
           aria-label={isMuted ? 'Unmute' : 'Mute'}
-          className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+          className="p-3 hover:bg-loom-soft transition-colors"
         >
           {isMuted ? (
-            <VolumeX className="w-4 h-4 text-gray-600" />
+            <VolumeX className="w-4 h-4" />
           ) : (
-            <Volume2 className="w-4 h-4 text-gray-600" />
+            <Volume2 className="w-4 h-4" />
           )}
         </button>
       </div>
@@ -115,7 +115,7 @@ export const AudioPlayer: React.FC<AudioPlayerProps> = ({ src, title, className 
         value={currentTime}
         onChange={handleSeek}
         aria-label={`Seek position for ${title}`}
-        className="w-full h-2 cursor-pointer accent-green-600"
+        className="w-full h-2 cursor-pointer accent-marigold"
       />
     </div>
   );

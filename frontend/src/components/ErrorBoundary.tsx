@@ -22,14 +22,14 @@ export class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoun
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex flex-col items-center justify-center bg-stone-50 px-6 text-center">
-          <h1 className="text-4xl font-bold text-green-900 mb-4 font-serif">Something went wrong</h1>
-          <p className="text-green-700 mb-8 max-w-md">
+        <div className="min-h-screen flex flex-col justify-center bg-loom text-cotton px-6 sm:px-12">
+          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-4">Something went wrong</h1>
+          <p className="text-loom-muted text-lg mb-8 max-w-md">
             An unexpected error occurred. Please reload the page to continue exploring Kirati heritage.
           </p>
           <button
             onClick={() => window.location.reload()}
-            className="bg-green-900 text-white px-8 py-3 rounded-full font-bold hover:bg-green-800 transition-colors"
+            className="btn-primary self-start"
           >
             Reload Page
           </button>

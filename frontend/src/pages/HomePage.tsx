@@ -1,248 +1,115 @@
-import React, { useState, useEffect, useRef } from 'react';
-import culturImage from '../assets/cultur.webp';
-import elderImage from '../assets/elder.jpg';
-import mountainImage from '../assets/mountain.webp';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import {
-  Heart,
-  Mail,
-  ArrowRight,
-  Music,
-  BookOpen
-} from 'lucide-react';
-import { stories } from '../data';
-
-import { ScrollRevealSection } from '../hooks/useScrollReveal';
-import { HeroOverlay } from '../components/HeroOverlay';
-import { useParallax } from '../hooks/useParallax';
+import { ArrowRight } from 'lucide-react';
+import elderPortrait from '../assets/festival1.webp';
+import storiesImg from '../assets/doors/stories.webp';
+import dressImg from '../assets/doors/dress.webp';
+import timelineImg from '../assets/doors/timeline.webp';
+import archiveImg from '../assets/doors/archive.webp';
+import { DhakaBand } from '../components/DhakaBand';
+import { GreetingPicker } from '../components/GreetingPicker';
+import { PeoplesCircle } from '../components/PeoplesCircle';
+import { ClothPanel } from '../components/ClothPanel';
+import { FeaturedStory } from '../components/FeaturedStory';
+import { ContributeSection } from '../components/ContributeSection';
+import { StoryModal } from '../components/StoryModal';
+import { LoadingSection, ErrorSection } from '../components/DataState';
+import { useSanityQuery } from '../hooks/useSanityQuery';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { urlFor } from '../lib/sanity';
+import { type Story } from '../components/StoryList';
+
+type StoryDoc = { title: string; text: string; author?: string; image: unknown };
+
+const LATEST_QUERY = `*[_type == "story" && source == "legend"] | order(_createdAt desc)[0...1]{title, text, author, image}`;
+
+const DOORS = [
+  { to: '/stories', title: 'Hear a story', hook: 'Legends our grandparents told.', img: storiesImg },
+  { to: '/learn', title: 'Learn our ways', hook: 'What we wear, how our year turns, the letters we write in.', img: dressImg },
+  { to: '/timeline', title: 'Walk our history', hook: 'From the first settlements in the eastern hills to now.', img: timelineImg },
+  { to: '/archive', title: 'Taste and sing', hook: 'Recipes and songs, kept the way our families made and sang them.', img: archiveImg },
+];
 
 export const HomePage: React.FC = () => {
   usePageMeta();
-  const [currentStory, setCurrentStory] = useState(0);
-  const [heroVisible, setHeroVisible] = useState(false);
-  const heroBgRef = useRef<HTMLDivElement>(null);
-  useParallax(heroBgRef);
-
-  useEffect(() => {
-    setHeroVisible(true);
-    const timer = setInterval(() => {
-      setCurrentStory(prev => (prev + 1) % stories.length);
-    }, 5000);
-
-    return () => clearInterval(timer);
-  }, []);
+  const [selected, setSelected] = useState<Story | null>(null);
+  const { data, loading, error, retry } = useSanityQuery<StoryDoc[]>(LATEST_QUERY);
+  const latest: Story[] = (data ?? []).map((d) => ({
+    ...d,
+    image: d.image ? urlFor(d.image as Parameters<typeof urlFor>[0]).width(1200).auto('format').url() : '',
+  }));
+  const [featured] = latest;
 
   return (
-    <div className="overflow-x-hidden">
-      {/* Hero Section with Parallax */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden">
-        <div
-          ref={heroBgRef}
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{ backgroundImage: `url(${mountainImage})` }}
-        />
-        <HeroOverlay />
-
-        <div className={`relative z-10 text-center px-6 max-w-5xl mx-auto transition-all duration-1000 pt-20 md:pt-0 ${heroVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}>
-          <div className="mb-8 animate-float-slow"></div>
-          <h1 className="text-5xl md:text-8xl font-bold text-white mb-8 leading-tight tracking-tight drop-shadow-xl font-serif">
-            Remember Our
-            <span className="block text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-amber-500">
-              Heritage
-            </span>
-          </h1>
-          <p className="text-xl md:text-2xl text-amber-50 mb-10 max-w-3xl mx-auto leading-relaxed font-light drop-shadow-md font-serif">
-            Discover the untold stories of the Kirati people—guardians of the eastern Himalayas, weavers of ancient dreams, and keepers of a vibrant legacy.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <Link
-              to="/timeline"
-              className="group bg-amber-500 hover:bg-amber-400 text-white px-10 py-5 rounded-full font-bold text-lg transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl flex items-center justify-center gap-3 font-serif"
-            >
-              Start the Journey
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-            <Link
-              to="/archive"
-              className="group bg-white/10 backdrop-blur-md border-2 border-white/30 hover:bg-white/20 text-white px-10 py-5 rounded-full font-bold text-lg transition-all duration-300 flex items-center justify-center gap-3 font-serif"
-            >
-              Explore Archive
-              <BookOpen className="w-5 h-5 group-hover:scale-110 transition-transform" />
-            </Link>
-          </div>
-        </div>
-
-        <div className="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white/50">
-          <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center p-1">
-            <div className="w-1 h-3 bg-white/50 rounded-full" />
-          </div>
-        </div>
-      </section>
-
-      {/* Featured Stories Carousel */}
-      <section className="py-24 px-6 bg-amber-50 relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-amber-200 rounded-full mix-blend-multiply filter blur-3xl opacity-30 -mr-20 -mt-20"></div>
-        <div className="max-w-7xl mx-auto relative z-10">
-          <ScrollRevealSection>
-            <div className="text-center mb-20">
-              <span className="inline-block py-1 px-3 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold tracking-widest uppercase mb-4">
-                Oral Traditions
-              </span>
-              <h2 className="text-4xl md:text-6xl font-bold text-green-900 mb-6 font-serif">
-                Voices of the Valley
-              </h2>
-              <p className="text-xl text-green-700 max-w-3xl mx-auto font-light leading-relaxed">
-                Listen to the whispers of our ancestors, echoing through time in every story told.
-              </p>
-            </div>
-          </ScrollRevealSection>
-
-          <ScrollRevealSection>
-            <div className="relative bg-white/90 backdrop-blur-sm rounded-3xl shadow-2xl overflow-hidden transform hover:shadow-3xl transition-all duration-500 border border-white/50 hover:-translate-y-1">
-              <div className="grid md:grid-cols-2 min-h-[500px]">
-                <div className="relative h-64 md:h-auto overflow-hidden group">
-                  <div className="absolute inset-0 bg-black/20 z-10 group-hover:bg-black/10 transition-colors duration-500" />
-                  <img
-                    src={stories[currentStory].image}
-                    alt={stories[currentStory].title}
-                    className="w-full h-full object-cover transform scale-105 transition-transform duration-[20s] ease-linear"
-                    style={{ transform: 'scale(1.1)' }}
-                  />
-                </div>
-                <div className="p-10 md:p-16 flex flex-col justify-center bg-gradient-to-br from-white to-green-50/50">
-                  <div className="flex items-center gap-2 text-amber-600 mb-6">
-                    <Music className="w-5 h-5" />
-                    <span className="font-bold uppercase tracking-widest text-xs">Featured Story</span>
-                  </div>
-                  <h3 className="text-3xl md:text-4xl font-bold text-green-900 mb-6 leading-tight font-serif">
-                    {stories[currentStory].title}
-                  </h3>
-                  <p className="text-lg text-green-700 mb-8 leading-relaxed italic border-l-4 border-amber-400 pl-4">
-                    "{stories[currentStory].text}"
-                  </p>
-                  <div className="flex items-center justify-between mt-auto pt-6 border-t border-green-100">
-                    <div>
-                      <p className="text-xs text-green-600 uppercase tracking-wider font-bold mb-1">Storyteller</p>
-                      <p className="text-green-900 font-bold text-lg font-serif">
-                        {stories[currentStory].author || "Unknown Ancestor"}
-                      </p>
-                    </div>
-                    <div className="flex gap-2">
-                      {stories.map((story, idx) => (
-                        <button
-                          key={idx}
-                          onClick={() => setCurrentStory(idx)}
-                          aria-label={`Show story: ${story.title}`}
-                          className={`w-3 h-3 rounded-full transition-all duration-300 ${idx === currentStory ? 'bg-amber-500 w-8' : 'bg-green-200 hover:bg-green-300'
-                            }`}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </ScrollRevealSection>
-        </div>
-      </section>
-
-      {/* Split Feature: Cultural Archive */}
-      <section className="py-0">
-        <div className="grid md:grid-cols-2">
-          <div className="relative h-96 md:h-auto overflow-hidden group">
-            <img
-              src={culturImage}
-              alt="Cultural Archive"
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-            />
-            <div className="absolute inset-0 bg-green-900/40 group-hover:bg-green-900/30 transition-colors" />
-          </div>
-          <div className="bg-green-900 text-white p-12 md:p-24 flex flex-col justify-center relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-green-800 rounded-full mix-blend-multiply filter blur-3xl opacity-50 -mr-20 -mt-20"></div>
-            <ScrollRevealSection>
-              <span className="inline-block py-1 px-3 rounded-full bg-green-800 text-green-200 border border-green-700 text-xs font-bold tracking-widest uppercase mb-6">
-                Preserving Our Legacy
-              </span>
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 font-serif">Cultural Archive</h2>
-              <p className="text-xl text-green-100 mb-10 leading-relaxed">
-                Dive into a vast collection of recipes, songs, and myths. Our archive is a living library of the Kirati way of life.
-              </p>
-              <Link
-                to="/archive"
-                className="inline-flex items-center gap-3 text-amber-400 font-bold text-lg hover:text-amber-300 transition-colors group"
-              >
-                Explore the Archive
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
-              </Link>
-            </ScrollRevealSection>
-          </div>
-        </div>
-      </section>
-
-      {/* Split Feature: Interactive Timeline */}
-      <section className="py-0">
-        <div className="grid md:grid-cols-2">
-          <div className="bg-amber-50 p-12 md:p-24 flex flex-col justify-center order-2 md:order-1 relative overflow-hidden">
-            <div className="absolute bottom-0 left-0 w-96 h-96 bg-amber-100 rounded-full mix-blend-multiply filter blur-3xl opacity-50 -ml-20 -mb-20"></div>
-            <ScrollRevealSection>
-              <span className="inline-block py-1 px-3 rounded-full bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold tracking-widest uppercase mb-6">
-                Est. Ancient Times
-              </span>
-              <h2 className="text-4xl md:text-5xl font-bold text-green-900 mb-6 font-serif">Interactive Timeline</h2>
-              <p className="text-xl text-green-700 mb-10 leading-relaxed">
-                Walk through the ages. From ancient origins to modern revival, trace the footsteps of our ancestors across centuries of history.
-              </p>
-              <Link
-                to="/timeline"
-                className="inline-flex items-center gap-3 text-amber-600 font-bold text-lg hover:text-amber-700 transition-colors group"
-              >
-                View Timeline
-                <ArrowRight className="w-5 h-5 group-hover:translate-x-2 transition-transform" />
-              </Link>
-            </ScrollRevealSection>
-          </div>
-          <div className="relative h-96 md:h-auto overflow-hidden group order-1 md:order-2">
-            <img
-              src={elderImage}
-              alt="Timeline"
-              loading="lazy"
-              decoding="async"
-              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-            />
-            <div className="absolute inset-0 bg-amber-900/20 group-hover:bg-amber-900/10 transition-colors" />
-          </div>
-        </div>
-      </section>
-
-      {/* Call to Action */}
-      <section className="py-32 px-6 relative overflow-hidden">
-        <div className="absolute inset-0 bg-green-900">
-          <div className="absolute inset-0 opacity-10 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')]"></div>
-        </div>
-        <div className="max-w-4xl mx-auto text-center relative z-10">
-          <ScrollRevealSection>
-            <Heart className="w-20 h-20 mx-auto mb-8 text-amber-400 animate-pulse" />
-            <h2 className="text-5xl md:text-7xl font-bold text-white mb-8 font-serif">
-              Keep the Flame Alive
-            </h2>
-            <p className="text-2xl text-green-100 mb-12 max-w-2xl mx-auto font-light font-serif">
-              Your participation is the heartbeat of our community. Join us in celebrating and preserving our unique heritage.
+    <>
+      {/* First viewport: the greeting and our cloth. */}
+      <section className="bg-marigold">
+        <DhakaBand size="md" weave />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 grid md:grid-cols-12 md:gap-10">
+          <div className="md:col-span-7 py-10 md:py-16 flex flex-col justify-center">
+            <GreetingPicker />
+            <h1 className="mt-6 text-5xl md:text-7xl font-extrabold tracking-tight leading-[0.95]">
+              Our stories, woven back together.
+            </h1>
+            <p className="mt-6 text-lg md:text-xl max-w-lg">
+              Legends, songs, recipes and history of the Rai, Limbu, Yakkha and Sunuwar, for Kirati people wherever
+              we live now.
             </p>
-
-            <a
-              href="mailto:pranab.rai@coss.org.in?subject=Ikirati%20Community"
-              className="inline-flex items-center gap-3 bg-amber-500 hover:bg-amber-400 text-white px-10 py-5 rounded-full font-bold text-lg transition-all duration-300 transform hover:scale-105 shadow-xl hover:shadow-2xl font-serif"
-            >
-              <Mail className="w-5 h-5" />
-              Get Involved
-            </a>
-          </ScrollRevealSection>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/stories" className="btn-primary">
+                Read the stories
+                <ArrowRight className="w-5 h-5" aria-hidden="true" />
+              </Link>
+            </div>
+          </div>
+          <ClothPanel
+            image={elderPortrait}
+            alt="A Kirati elder in a feathered ceremonial headdress"
+            className="md:col-span-5 bleed-r -ml-4 sm:-ml-6 md:ml-0 h-[378px] md:h-auto md:min-h-[640px]"
+          />
         </div>
       </section>
-    </div>
+
+      {/* One question: where to start. Everything else lives behind these doors. */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24" aria-labelledby="start-heading">
+        <h2 id="start-heading" className="text-3xl md:text-4xl font-extrabold tracking-tight">Where do you want to start?</h2>
+        <ul className="mt-10 border-t-2 border-ink">
+          {DOORS.map((d) => (
+            <li key={d.to} className="border-b-2 border-ink">
+              <Link to={d.to} className="group flex items-center gap-4 md:gap-8 hover:bg-marigold active:bg-marigold focus-visible:bg-marigold transition-colors">
+                <img src={d.img} alt="" loading="lazy" decoding="async" className="w-24 h-24 md:w-40 md:h-32 shrink-0 object-cover object-top" />
+                <span className="flex-1 py-4">
+                  <span className="block font-display text-2xl md:text-4xl font-extrabold tracking-tight">{d.title}</span>
+                  <span className="mt-1 block text-base md:text-lg text-ink-muted group-hover:text-ink group-active:text-ink max-w-xl">{d.hook}</span>
+                </span>
+                <ArrowRight className="w-7 h-7 shrink-0 mr-3 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <PeoplesCircle />
+
+      {/* Newest stories as a spread. */}
+      {(loading || error || latest.length > 0) && (<>
+      <DhakaBand size="sm" pattern="lozenge" />
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16 md:py-24" aria-labelledby="latest-heading">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
+          <h2 id="latest-heading" className="text-4xl md:text-6xl font-extrabold tracking-tight">A story to begin with</h2>
+          <Link to="/stories" className="font-semibold underline underline-offset-4 decoration-2 decoration-dhaka hover:text-dhaka">
+            All stories
+          </Link>
+        </div>
+        {loading && <LoadingSection label="Loading stories" />}
+        {!loading && error && <ErrorSection onRetry={retry} />}
+        {featured && <FeaturedStory story={featured} onOpen={setSelected} />}
+      </section>
+      </>)}
+
+      <ContributeSection ask="your family's story" subject="Kirati Heart: a family story" />
+
+      <StoryModal isOpen={!!selected} onClose={() => setSelected(null)} story={selected} />
+    </>
   );
 };

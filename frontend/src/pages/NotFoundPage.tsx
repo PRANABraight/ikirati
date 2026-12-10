@@ -1,22 +1,21 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { usePageMeta } from '../hooks/usePageMeta';
+import { DhakaBand } from '../components/DhakaBand';
 
 export const NotFoundPage: React.FC = () => {
   usePageMeta('Page Not Found');
   return (
-  <div className="min-h-[70vh] flex flex-col items-center justify-center bg-stone-50 px-6 text-center">
-    <p className="text-amber-600 font-bold uppercase tracking-widest text-sm mb-4">404</p>
-    <h1 className="text-5xl font-bold text-green-900 mb-6 font-serif">Page Not Found</h1>
-    <p className="text-green-700 mb-10 max-w-md">
-      The path you followed doesn't lead anywhere. Return home to keep exploring Kirati heritage.
-    </p>
-    <Link
-      to="/"
-      className="bg-green-900 text-white px-8 py-3 rounded-full font-bold hover:bg-green-800 transition-colors"
-    >
-      Back to Home
-    </Link>
-  </div>
+    <section className="bg-dhaka text-cotton">
+      <DhakaBand size="sm" pattern="lozenge" weave />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-24 md:py-32">
+        <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight max-w-3xl">This path doesn't lead anywhere.</h1>
+        <p className="mt-6 text-lg text-cotton/85 max-w-md">Error 404. Head back home and keep exploring our stories.</p>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <Link to="/" className="btn bg-cotton text-ink hover:bg-cotton-deep">Back to home</Link>
+          <Link to="/stories" className="btn-ghost-dark">Read the stories</Link>
+        </div>
+      </div>
+    </section>
   );
 };

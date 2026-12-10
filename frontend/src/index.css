@@ -1,33 +1,228 @@
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/bricolage-grotesque-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('/fonts/bricolage-grotesque-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Familjen Grotesk';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/familjen-grotesk-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Familjen Grotesk';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/familjen-grotesk-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Noto Sans Limbu';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/noto-sans-limbu-limbu.woff2') format('woff2');
+  unicode-range: U+0964-0965, U+1900-194F, U+200C-200D, U+25CC;
+}
+
+/* Noto Sans Sunuwar, Sunuwar subset (Fontsource 5.3.1). */
+@font-face {
+  font-family: 'Noto Sans Sunuwar';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/noto-sans-sunuwar-sunuwar.woff2') format('woff2');
+  unicode-range: U+11BC0-11BFF;
+}
+
+/* Kanchenjunga 2.001 by SIL (OFL 1.1, see /fonts/Kanchenjunga-OFL.txt), unmodified; Kirat Rai block only. */
+@font-face {
+  font-family: 'Kanchenjunga';
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/kanchenjunga-regular.woff2') format('woff2');
+  unicode-range: U+16D40-16D7F;
+}
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-@layer utilities {
-  .animation-delay-2000 {
-    animation-delay: 2s;
+@layer base {
+  body {
+    @apply bg-cotton text-ink font-sans antialiased;
+    /* 100vw bleeds include the scrollbar; clip, never scroll sideways. */
+    overflow-x: clip;
   }
 
-  .perspective-1000 {
-    perspective: 1000px;
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+    text-wrap: balance;
   }
 
-  .custom-scrollbar {
-    scrollbar-width: thin;
-    scrollbar-color: #d97706 #f0fdf4;
+  p {
+    text-wrap: pretty;
   }
 
-  .custom-scrollbar::-webkit-scrollbar {
-    width: 8px;
+  :focus-visible {
+    outline: 3px solid #1e1a1d;
+    outline-offset: 3px;
   }
 
-  .custom-scrollbar::-webkit-scrollbar-track {
-    background: #f0fdf4;
-    border-radius: 9999px;
+  .bg-loom :focus-visible,
+  .bg-dhaka :focus-visible {
+    outline-color: #f2a516;
   }
 
-  .custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #d97706;
-    border-radius: 9999px;
+  ::selection {
+    background: #f2a516;
+    color: #151114;
+  }
+
+  /* Hash links land below the sticky nav and its sash. */
+  [id] {
+    scroll-margin-top: 6rem;
+  }
+
+  html {
+    scrollbar-color: #b51f2c #151114;
+    caret-color: #b51f2c;
+  }
+}
+
+@layer components {
+  /* Selvedge rule: photos and cloth run off one page edge, like cloth off a loom.
+     Pulls an element out of the max-w-7xl container to the viewport edge. */
+  .bleed-l,
+  .bleed-r {
+    --bleed: 1rem;
+  }
+  @media (min-width: 640px) {
+    .bleed-l,
+    .bleed-r {
+      --bleed: max(1.5rem, calc((100vw - 80rem) / 2 + 1.5rem));
+    }
+  }
+  /* Sakela dancers (frontend/src/assets/dancers, inlined). Every limb turns about its own joint in
+     the drawing's 250 by 450 frame. The ring's data-sili picks the step; with none picked they keep
+     the basic step, a palm raised on a 1.8s beat. Women turn their heads against the men. */
+  .dz .dz-bob,
+  .dz .dz-head,
+  .dz .dz-up,
+  .dz .dz-low,
+  .dz .dz-legL,
+  .dz .dz-legR {
+    transform-box: view-box;
+    animation-duration: 1.8s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  .dz .dz-bob { transform-origin: 125px 405px; }
+  .dz .dz-eyes { transform-box: view-box; transform-origin: 125px 141px; }
+  .dz .dz-head { transform-origin: 125px 195px; }
+  .dz .dz-up { transform-origin: 178px 228px; }
+  .dz .dz-low { transform-origin: 72px 228px; }
+  .dz .dz-legL { transform-origin: 101px 332px; }
+  .dz .dz-legR { transform-origin: 149px 332px; }
+  @media (prefers-reduced-motion: no-preference) {
+    /* The basic Sakela step: sway from foot to foot, knees giving twice a beat. */
+    .dz .dz-bob { animation-name: dz-sway; }
+    .dz .dz-eyes { animation: dz-blink 4.2s ease-in-out infinite; }
+    .dz .dz-head { animation-name: dz-tilt; }
+    .dz-woman .dz-head { animation-direction: reverse; }
+    .dz .dz-up { animation-name: dz-wave; animation-duration: 0.9s; }
+    .dz .dz-low { animation-name: dz-swing; }
+    .dz .dz-legL { animation-name: dz-stepL; }
+    .dz .dz-legR { animation-name: dz-stepR; }
+
+    /* The circle travels anticlockwise, one round in 40s; each pair turns back to stay upright. */
+    .sakela-ring { animation: dz-circle 40s linear infinite; }
+    .sakela-upright { animation: dz-circle 40s linear infinite reverse; }
+    [data-paused] .sakela-ring,
+    [data-paused] .sakela-ring * { animation-play-state: paused !important; }
+    /* Heads and eyes follow the cursor (--lx, --ly in -1..1, set by the footer). The individual
+       rotate and translate properties sit beside the step animations, which only use transform. */
+    .dz-look .dz .dz-head { rotate: calc(var(--lx, 0) * 7deg); }
+    .dz-look .dz .dz-eyes { translate: calc(var(--lx, 0) * 4px) calc(var(--ly, 0) * 3px); }
+    /* A dancer shown as a still figure, as on the Dress page. */
+    .dz-still .dz * { animation: none !important; }
+
+    /* Sowing: bend to the earth, the high hand flings seed out and down, the low hand digs. */
+    [data-sili='sowing'] .dz .dz-bob { animation-name: dz-bend; animation-duration: 1.8s; }
+    [data-sili='sowing'] .dz .dz-up { animation-name: dz-fling; animation-duration: 1.8s; }
+    [data-sili='sowing'] .dz .dz-low { animation-name: dz-dig; }
+    /* Harvest: the low hand cuts in a quick sweep, the high hand lifts the sheaf to the shoulder. */
+    [data-sili='harvest'] .dz .dz-bob { animation-name: dz-bend; animation-duration: 1.8s; }
+    [data-sili='harvest'] .dz .dz-up { animation-name: dz-lift; animation-duration: 1.8s; }
+    [data-sili='harvest'] .dz .dz-low { animation-name: dz-cut; }
+    /* Daily work: both hands pound in turn, as at the dhiki and the mortar. */
+    [data-sili='home'] .dz .dz-up { animation-name: dz-pound; }
+    [data-sili='home'] .dz .dz-low { animation-name: dz-pound-low; animation-duration: 0.9s; }
+    [data-sili='home'] .dz .dz-bob { animation-name: dz-dip; animation-duration: 1.8s; }
+    /* Birds and animals: the hand flaps, the head pecks, both feet hop. */
+    [data-sili='wild'] .dz .dz-up { animation-name: dz-flap; animation-duration: 0.45s; }
+    [data-sili='wild'] .dz .dz-head { animation-name: dz-peck; animation-duration: 0.9s; }
+    [data-sili='wild'] .dz .dz-bob,
+    [data-sili='wild'] .dz .dz-legL,
+    [data-sili='wild'] .dz .dz-legR { animation-name: dz-hop; animation-duration: 0.9s; }
+  }
+  @keyframes dz-circle { to { transform: rotate(-360deg); } }
+  @keyframes dz-sway {
+    0%, 100% { transform: rotate(-3deg); }
+    25%, 75% { transform: translateY(6px); }
+    50% { transform: rotate(3deg); }
+  }
+  @keyframes dz-blink { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.08); } }
+  @keyframes dz-tilt { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+  @keyframes dz-wave { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+  @keyframes dz-swing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+  @keyframes dz-stepL { 0%, 50%, 100% { transform: translateY(0); } 25% { transform: translateY(-6px); } }
+  @keyframes dz-stepR { 0%, 50%, 100% { transform: translateY(0); } 75% { transform: translateY(-6px); } }
+  @keyframes dz-bend { 0%, 100% { transform: translateY(0); } 45%, 60% { transform: translateY(14px); } }
+  @keyframes dz-fling { 0%, 100% { transform: rotate(-8deg); } 45% { transform: rotate(60deg); } 60% { transform: rotate(52deg); } }
+  @keyframes dz-dig { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(34deg); } }
+  @keyframes dz-cut { 0%, 100% { transform: rotate(-12deg); } 25% { transform: rotate(46deg); } 40% { transform: rotate(46deg); } }
+  @keyframes dz-lift { 0%, 100% { transform: rotate(10deg); } 50% { transform: rotate(-22deg); } }
+  @keyframes dz-pound { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(38deg); } }
+  @keyframes dz-pound-low { 0%, 100% { transform: rotate(30deg); } 50% { transform: rotate(-10deg); } }
+  @keyframes dz-dip { 0%, 50%, 100% { transform: translateY(0); } 25%, 75% { transform: translateY(8px); } }
+  @keyframes dz-flap { 0%, 100% { transform: rotate(-22deg); } 50% { transform: rotate(26deg); } }
+  @keyframes dz-peck { 0%, 100% { transform: rotate(-3deg); } 30% { transform: rotate(10deg) translateY(4px); } 60% { transform: rotate(-8deg); } }
+  @keyframes dz-hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-10px); } }
+
+  /* Photo set into the cloth: starts and ends on a band edge (lg band = 54px). */
+  .cloth-photo {
+    height: calc(100% - 108px);
+    height: round(down, 100% - 108px, 54px);
+  }
+  .bleed-l {
+    margin-left: calc(-1 * var(--bleed));
+  }
+  .bleed-r {
+    margin-right: calc(-1 * var(--bleed));
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-3 px-7 py-4 font-semibold text-lg transition-colors duration-200;
+  }
+  .btn-primary {
+    @apply btn bg-dhaka text-cotton hover:bg-dhaka-deep;
+  }
+  .btn-ghost-dark {
+    @apply btn border-2 border-cotton/70 text-cotton hover:bg-cotton hover:text-loom;
+  }
+  .btn-ghost-light {
+    @apply btn border-2 border-ink text-ink hover:bg-ink hover:text-cotton;
   }
 }
 
@@ -40,3 +235,7 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Dress whose colour no source records is drawn in line only: one paper fill, ink lines. */
+.piece-plain [fill]:not([fill='none']) { fill: #fbf8f2; }
+.piece-plain [stroke]:not([stroke='none']) { stroke: #1e1a1d; }
